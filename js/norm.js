@@ -37,8 +37,22 @@
 
   // tidy the box itself when the person leaves it (the value is also tidied again whenever it is read)
   function attach(root) {
+    live(root);
     (root || document).querySelectorAll('[data-norm]').forEach(el => {
       el.addEventListener('change', () => { const v = apply(el); if (v !== el.value) el.value = v; });
+    });
+  }
+
+  // live tidy while typing: surnames go to capitals, names get a capital at the start of each word (rest left alone; the full tidy
+  // runs when the person leaves the box and whenever the value is read). Keeps the cursor where it was.
+  function live(root) {
+    (root || document).querySelectorAll('[data-norm=surname],[data-norm=name]').forEach(el => {
+      el.addEventListener('input', e => {
+        if (e.isComposing) return;
+        const v = el.value;
+        const f = el.dataset.norm === 'surname' ? v.toUpperCase() : v.replace(/(^|[\s\-'’.])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+        if (f !== v) { const p = el.selectionStart; el.value = f; try { el.setSelectionRange(p, p); } catch (x) {} }
+      });
     });
   }
 
@@ -78,5 +92,5 @@
     e.textContent = text;
   }
 
-  return { fix, apply, attach, squash, digits, emailOk, phoneNorm, phoneOk, digitsOk, luhn, idOk, dobOk, ensureErr };
+  return { fix, apply, attach, live, squash, digits, emailOk, phoneNorm, phoneOk, digitsOk, luhn, idOk, dobOk, ensureErr };
 });

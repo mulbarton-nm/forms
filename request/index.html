@@ -205,6 +205,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
 <div class="wrap">
 <header class="lh">
+  <a class="lh-home" href="../" aria-label="Back to the start page">
   <svg role="img" aria-label="Practice logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 152" width="164" height="152">
   
   <defs>
@@ -244,6 +245,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <div class="lh-name">Dr Ayesha Ismail Nuclear Physician Inc.</div>
     <div class="lh-sub">Specialist Nuclear Physician · Netcare Mulbarton Hospital</div>
   </div>
+  </a>
 </header>
   <h1>Nuclear Medicine Scan Request</h1>
   <p class="intro">For referring doctors. About a minute. Send it with <b>WhatsApp</b> or <b>Email</b>, or make our <b>PDF</b> form. We phone the patient to arrange the date once the medical aid has authorised the scan.</p>
@@ -347,7 +349,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <section class="sec" aria-labelledby="h3s">
       <div class="sec-h"><span class="num">3</span><h2 id="h3s">Clinical information</h2></div>
       <div class="grid">
-        <div class="f"><label class="l" for="clinical_features">Clinical features and the question to answer <span class="req">*</span></label><textarea id="clinical_features" required placeholder="Include anything else we should know, e.g. mobility or isolation"></textarea><span class="err">Add the clinical features.</span></div>
+        <div class="f"><label class="l" for="clinical_features">Clinical features and the question to answer <span class="req">*</span> <span class="opt">(e.g. known prostate cancer, new back pain: bone metastases?)</span></label><textarea id="clinical_features" required placeholder="Include anything else we should know, e.g. mobility or isolation"></textarea><span class="err">Add the clinical features.</span></div>
         <div class="f s2"><label class="l" for="clinical_icd10">ICD-10 code(s)</label><input type="text" id="clinical_icd10" data-norm="upper" autocapitalize="characters"></div>
         <div class="f s4"><label class="l" for="clinical_previous_imaging">Relevant previous imaging or results <span class="opt">(what, where, when)</span></label><input type="text" id="clinical_previous_imaging"></div>
         <div class="f s2 keep"><label class="l" for="patient_weight">Weight</label><div class="suffix"><input type="number" id="patient_weight" inputmode="decimal" min="0" max="350"><span>kg</span></div></div>
@@ -361,7 +363,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <div class="sec-h"><span class="num">4</span><h2 id="h4s">Referring doctor</h2></div>
       <div class="grid">
         <div class="f s4"><label class="l" for="referrer_name">Your name <span class="req">*</span></label><input type="text" id="referrer_name" data-norm="name" autocapitalize="words" required placeholder="Dr / Prof"><span class="err">Enter your name.</span></div>
-        <div class="f s2"><label class="l" for="referrer_practice_no">Your practice no. <span class="req">*</span></label><input type="text" id="referrer_practice_no" inputmode="numeric" required><span class="err">Enter your 7-digit practice number.</span></div>
+        <div class="f s2"><label class="l" for="referrer_practice_no">Your practice no. <span class="req">*</span> <span class="opt">(6 or 7 digits)</span></label><input type="text" id="referrer_practice_no" inputmode="numeric" required><span class="err">Enter your practice number (6 or 7 digits).</span></div>
         <div class="f s2"><label class="l" for="referrer_phone">Your cellphone <span class="req">*</span></label><input type="tel" id="referrer_phone" inputmode="tel" required><span class="err">Enter a 10-digit cellphone number we can reach you on, e.g. 082 123 4567.</span></div>
         <div class="f s2"><label class="l" for="referrer_email">Your email <span class="opt">(for the report)</span></label><input type="email" id="referrer_email" data-norm="lower" inputmode="email" autocapitalize="none"></div>
         <div class="f s2"><label class="l" for="request_date">Date requested</label><input type="date" id="request_date"></div>
@@ -440,7 +442,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     if (!AINNorm.dobOk(val('patient_dob'))) mark($('patient_dob'), true);
     if (!AINNorm.phoneOk(val('patient_cell'))) mark($('patient_cell'), true);
     if (val('referrer_phone') && !AINNorm.phoneOk(val('referrer_phone'))) mark($('referrer_phone'), true);
-    if (val('referrer_practice_no') && AINNorm.digits(val('referrer_practice_no')).length !== 7) mark($('referrer_practice_no'), true);
+    if (val('referrer_practice_no') && ![6, 7].includes(AINNorm.digits(val('referrer_practice_no')).length)) mark($('referrer_practice_no'), true);
     if (!AINNorm.emailOk(val('referrer_email'))) { AINNorm.ensureErr($('referrer_email'), 'That email address does not look right.'); mark($('referrer_email'), true); }
     if (radio('patient_type') === 'Inpatient' && !val('patient_ward')) mark($('patient_ward'), true);
     if (radio('patient_sex') === 'F') { if (!radio('safety_pregnant')) mark($('preg_y'), true); if (!radio('safety_breastfeeding')) mark($('bf_y'), true); }
@@ -471,7 +473,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       ['Breastfeeding', radio('safety_breastfeeding')], ['Allergies', val('safety_allergies')]].filter(x => x[1]);
     if (safety.length) { L.push('', '*Patient safety*'); safety.forEach(x => add(x[0], x[1])); }
     L.push('', '*Referring doctor*');
-    add('Name', val('referrer_name')); add('Practice no.', val('referrer_practice_no'));
+    add('Name', val('referrer_name')); add('Practice no.', AINNorm.digits(val('referrer_practice_no')).padStart(7, '0') || val('referrer_practice_no'));
     add('Cell', val('referrer_phone')); add('Email for report', val('referrer_email'));
     L.push('', `(Form ${P.form_prefix}-RQ v${P.version})`);
     return L.join('\n');
@@ -509,7 +511,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     put('patient_surname', val('patient_surname'));
     put('patient_id_number', val('patient_id_number'));
     put('patient_cell', phone10(val('patient_cell'))); put('referrer_phone', phone10(val('referrer_phone')));
-    put('referrer_practice_no', digits(val('referrer_practice_no')));
+    put('referrer_practice_no', digits(val('referrer_practice_no')).padStart(7, '0'));
     [['patient_dob', 'patient_dob'], ['request_date', 'request_date']].forEach(([id, n]) => { const p = val(id).split('-'); if (p.length === 3) { v[n + '_yyyy'] = p[0]; v[n + '_mm'] = p[1]; v[n + '_dd'] = p[2]; } });
     const r = (n, map) => { const x = radio(n); if (x) v[n + '__' + (map ? map[x] : x.toLowerCase())] = true; };
     r('patient_sex'); r('patient_type'); r('safety_breastfeeding'); r('safety_pregnant', { Yes: 'yes', No: 'no', 'N/A': 'n_a' });

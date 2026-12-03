@@ -205,6 +205,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
 <div class="wrap">
 <header class="lh">
+  <a class="lh-home" href="../" aria-label="Back to the start page">
   <svg role="img" aria-label="Practice logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 152" width="164" height="152">
   
   <defs>
@@ -244,6 +245,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <div class="lh-name">Dr Ayesha Ismail Nuclear Physician Inc.</div>
     <div class="lh-sub">Specialist Nuclear Physician · Netcare Mulbarton Hospital</div>
   </div>
+  </a>
 </header>
   <h1>Patient Forms</h1>
   <div class="progress" aria-live="polite"><div class="row1"><b id="step_title"></b><span id="step_count"></span></div>
@@ -341,8 +343,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f s3" id="q_safety_breastfeeding" hidden><span class="l">Are you breastfeeding? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Are you breastfeeding?"><label><input type="radio" name="safety_breastfeeding" value="yes" required>Yes</label><label><input type="radio" name="safety_breastfeeding" value="no">No</label></div><span class="err">Choose one.</span></div>
         <div class="f s3" id="q_safety_diabetic"><span class="l">Do you have diabetes?</span><div class="seg" role="radiogroup" aria-label="Do you have diabetes?"><label><input type="radio" name="safety_diabetic" value="yes">Yes</label><label><input type="radio" name="safety_diabetic" value="no">No</label></div><span class="err">Choose one.</span></div>
         <div class="f s3" id="q_safety_claustrophobic"><span class="l">Do you feel uneasy in small, closed spaces?</span><div class="seg" role="radiogroup" aria-label="Do you feel uneasy in small, closed spaces?"><label><input type="radio" name="safety_claustrophobic" value="yes">Yes</label><label><input type="radio" name="safety_claustrophobic" value="no">No</label></div><span class="err">Choose one.</span></div>
-        <div class="f s3" id="q_safety_allergies"><span class="l">Do you have any allergies? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Do you have any allergies?"><label><input type="radio" name="safety_allergies" value="no" required>No</label><label><input type="radio" name="safety_allergies" value="yes">Yes</label></div><span class="err">Choose one.</span></div>
-        <div class="f s3" id="q_safety_previous_scans"><span class="l">Have you had scans at another hospital or practice before?</span><div class="seg" role="radiogroup" aria-label="Have you had scans at another hospital or practice before?"><label><input type="radio" name="safety_previous_scans" value="no">No</label><label><input type="radio" name="safety_previous_scans" value="yes">Yes</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_allergies"><span class="l">Do you have any allergies? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Do you have any allergies?"><label><input type="radio" name="safety_allergies" value="yes" required>Yes</label><label><input type="radio" name="safety_allergies" value="no">No</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_previous_scans"><span class="l">Have you had scans at another hospital or practice before?</span><div class="seg" role="radiogroup" aria-label="Have you had scans at another hospital or practice before?"><label><input type="radio" name="safety_previous_scans" value="yes">Yes</label><label><input type="radio" name="safety_previous_scans" value="no">No</label></div><span class="err">Choose one.</span></div>
         <div class="f" id="allergy_f" hidden><label class="l" for="safety_allergies_detail">What are you allergic to? <span class="req">*</span></label><input type="text" id="safety_allergies_detail" required><span class="err">Please say what you are allergic to.</span></div>
         <div class="f" id="prev_f" hidden><label class="l" for="safety_previous_scans_detail">Which scan, where and when? <span class="opt">(we may ask for the images to compare)</span></label><input type="text" id="safety_previous_scans_detail"></div>
         <div class="f"><label class="l" for="safety_other">Anything else we should know? <span class="opt">(e.g. wheelchair, hearing problems, medication, recent X-ray contrast)</span></label><input type="text" id="safety_other"></div>
@@ -641,7 +643,9 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   ['guardian_name', 'guardian_relationship'].forEach(id => $(id).addEventListener('input', e => { e.target.dataset.touched = 1; }));
   $('patient_first_names').addEventListener('input', () => { if (!$('patient_initials').dataset.touched) $('patient_initials').value = initialsOf(val('patient_first_names')); });
   $('patient_initials').addEventListener('input', () => { $('patient_initials').dataset.touched = 1; });
-  document.querySelectorAll('input[name=share]').forEach(r => r.addEventListener('change', () => { if (r.value === 'yes') setTimeout(() => $('share_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
+  window.addEventListener('pageshow', () => sync());
+  document.querySelectorAll('input[name=share]').forEach(r => ['click', 'input'].forEach(ev => r.addEventListener(ev, () => sync())));
+  document.querySelectorAll('input[name=share]').forEach(r => r.addEventListener('change', () => { sync(); if (r.value === 'yes') setTimeout(() => $('share_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
   $('pf').addEventListener('submit', e => e.preventDefault());
   AINNorm.attach($('pf'));
   $('allow_all').addEventListener('change', e => document.querySelectorAll('.perm').forEach(c => { c.checked = e.target.checked; }));
@@ -680,7 +684,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     ['patient_id_number', 'member_id_number'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.idOk(val(id))) mark($(id), true); });
     ['patient_dob', 'member_dob'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.dobOk(val(id))) mark($(id), true); });
     root.querySelectorAll('input[type=email]').forEach(el => { if (!el.closest('[hidden]') && !AINNorm.emailOk(el.value)) { AINNorm.ensureErr(el, 'That email address does not look right.'); mark(el, true); } });
-    if (has($('allow_all')) && radio('share') === 'yes') {
+    if (has($('allow_all')) && radio('share') === 'yes' && !$('share_box').hidden) {
       if (!document.querySelector('.perm:checked')) { mark($('allow_all'), true); first = document.querySelector('.perm'); }
       if (radio('valid') === 'date' && !val('valid_until')) mark($('valid_until'), true);
     }
@@ -710,6 +714,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     window.scrollTo(0, 0);
   }
   $('next').addEventListener('click', () => {
+    sync();
     if (!check(STEPS[cur])) { const sec = firstBad && firstBad.closest('[data-fail]'); status(sec ? sec.dataset.fail : 'Please fill in or fix the parts marked in red.', true); return; }
     go(cur + 1);
   });

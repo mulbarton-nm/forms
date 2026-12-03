@@ -39,8 +39,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 v
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 140px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 /* the sharing list opens from the Yes radio itself (CSS), and from the page script too: two routes, so it can never stay shut */
-.share-box { display: none; }
-.share-box.open, .step:has(input[name=share][value=yes]:checked) .share-box { display: block; }
+.who-box { display: none; }
+.who-box.open, .step:has(input[name=disclose][value=yes]:checked) .who-box { display: block; }
 .lh-home { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; flex: 1; min-width: 0; }
 .lh-home:hover .lh-name { text-decoration: underline; }
 header.lh { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--brand); }
@@ -427,9 +427,9 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <p class="intro">We share your information only with your referring doctor, your medical aid and our billing company (see part 2 of the agreement). Do you also want family, an employer, an insurer or someone else to be able to receive it?</p>
       <div class="grid">
         <div class="f"><div class="seg" role="radiogroup" aria-label="Share with others">
-          <label><input type="radio" name="share" value="no" checked>No, not now</label><label><input type="radio" name="share" value="yes">Yes, choose who and what</label></div></div>
+          <label><input type="radio" name="disclose" value="no" checked>No, not now</label><label><input type="radio" name="disclose" value="yes">Yes, choose who and what</label></div></div>
       </div>
-      <div id="share_box" class="share-box" data-fail="You chose “Yes”: please tick what may be shared and add at least one person who may receive it. Or choose “No, not now”.">
+      <div id="who_box" class="who-box" data-fail="You chose “Yes”: please tick what may be shared and add at least one person who may receive it. Or choose “No, not now”.">
         <p class="intro" style="margin:16px 0 0"><b>Two things to do:</b> tick what may be shared, then add who may receive it.</p>
         <p class="l" style="margin:14px 0 4px">1. I give permission for:</p>
         <div class="checks f" id="perms">
@@ -523,7 +523,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f s3"><label class="l" for="signed_at">Signed at <span class="opt">(town or suburb)</span> <span class="req">*</span></label><input type="text" id="signed_at" data-norm="name" required autocapitalize="words" placeholder="e.g. Mulbarton"><span class="err">Enter where you are signing.</span></div>
         <div class="f s3"><span class="l">Date</span><input type="text" id="sign_date_show" readonly tabindex="-1" aria-readonly="true"></div>
         <div class="f">
-          <div class="callout" style="margin:4px 0 8px">I have read this agreement, or had it read and explained to me, in a language I understand. I have had the chance to ask questions, and I agree to its terms<span id="decl_share" hidden>, and I give consent to share the information I chose in part 7 with the people listed</span>.</div>
+          <div class="callout" style="margin:4px 0 8px">I have read this agreement, or had it read and explained to me, in a language I understand. I have had the chance to ask questions, and I agree to its terms<span id="decl_who" hidden>, and I give consent to share the information I chose in part 7 with the people listed</span>.</div>
           <span class="l" id="sig_label">Signature <span class="req">*</span></span>
           <div class="sigpad" id="sig_signer" aria-labelledby="sig_label"><canvas></canvas><span class="hint">Sign here with your finger</span><button type="button" class="ghost sig-clear">Clear</button></div>
           <span class="err">Please sign in the box.</span>
@@ -546,7 +546,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   <div><b>Dr Ayesha Ismail Nuclear Physician Inc.</b><br>Netcare Mulbarton Hospital, 25 True North Road, Mulbarton, Johannesburg</div>
   <div>Tel <a href="tel:0114325965">011 432 5965</a> · Cell / WhatsApp <a href="tel:0822055365">082 205 5365</a><br>
     <a href="mailto:nuclearmedicine@mulbarton.co.za">nuclearmedicine@mulbarton.co.za</a></div>
-  <div class="pfoot-small">Practice no. 9990250001207962 · Forms version 1.3 (Dec 2026) · page updated 03 Dec 15:45<br>
+  <div class="pfoot-small">Practice no. 9990250001207962 · Forms version 1.3 (Dec 2026) · page updated 03 Dec 15:51<br>
     This page does not store or upload anything you type. A form goes only to where you send it.</div>
 </footer></div>
 
@@ -627,7 +627,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     show('member_box', radio('payer') === 'other');
     const askPreg = radio('patient_sex') === 'female' && (age() ?? 99) >= 12; show('q_safety_pregnant', askPreg); show('q_safety_breastfeeding', askPreg);
     show('allergy_f', radio('safety_allergies') === 'yes'); show('prev_f', radio('safety_previous_scans') === 'yes');
-    const share = radio('share') === 'yes'; $('share_box').classList.toggle('open', share); show('decl_share', share); show('valid_f', share && radio('valid') === 'date');
+    const share = radio('disclose') === 'yes'; $('who_box').classList.toggle('open', share); show('decl_who', share); show('valid_f', share && radio('valid') === 'date');
     const minor = (age() ?? 99) < 18; show('minor_note', minor);
     const g = radio('signer') === 'guardian'; show('g_name_f', g); show('g_rel_f', g);
     const other = radio('payer') === 'other'; show('acct_f', other);
@@ -649,8 +649,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   $('patient_first_names').addEventListener('input', () => { if (!$('patient_initials').dataset.touched) $('patient_initials').value = initialsOf(val('patient_first_names')); });
   $('patient_initials').addEventListener('input', () => { $('patient_initials').dataset.touched = 1; });
   window.addEventListener('pageshow', () => sync());
-  document.querySelectorAll('input[name=share]').forEach(r => ['click', 'input'].forEach(ev => r.addEventListener(ev, () => sync())));
-  document.querySelectorAll('input[name=share]').forEach(r => r.addEventListener('change', () => { sync(); if (r.value === 'yes') setTimeout(() => $('share_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
+  document.querySelectorAll('input[name=disclose]').forEach(r => ['click', 'input'].forEach(ev => r.addEventListener(ev, () => sync())));
+  document.querySelectorAll('input[name=disclose]').forEach(r => r.addEventListener('change', () => { sync(); if (r.value === 'yes') setTimeout(() => $('who_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
   $('pf').addEventListener('submit', e => e.preventDefault());
   AINNorm.attach($('pf'));
   $('allow_all').addEventListener('change', e => document.querySelectorAll('.perm').forEach(c => { c.checked = e.target.checked; }));
@@ -679,7 +679,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     root.querySelectorAll('.f').forEach(f => f.classList.remove('bad'));
     root.querySelectorAll('[required]').forEach(el => {
       if (el.closest('[hidden]')) return;
-      if (el.closest('#share_box') && radio('share') !== 'yes') return;
+      if (el.closest('#who_box') && radio('disclose') !== 'yes') return;
       if (el.type === 'radio') { mark(el, !radio(el.name)); return; }
       if (el.type === 'checkbox') { mark(el, !el.checked); return; }
       mark(el, !el.value.trim());
@@ -690,7 +690,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     ['patient_id_number', 'member_id_number'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.idOk(val(id))) mark($(id), true); });
     ['patient_dob', 'member_dob'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.dobOk(val(id))) mark($(id), true); });
     root.querySelectorAll('input[type=email]').forEach(el => { if (!el.closest('[hidden]') && !AINNorm.emailOk(el.value)) { AINNorm.ensureErr(el, 'That email address does not look right.'); mark(el, true); } });
-    if (has($('allow_all')) && radio('share') === 'yes') {
+    if (has($('allow_all')) && radio('disclose') === 'yes') {
       if (!document.querySelector('.perm:checked')) { mark($('allow_all'), true); first = document.querySelector('.perm'); }
       if (radio('valid') === 'date' && !val('valid_until')) mark($('valid_until'), true);
     }
@@ -737,7 +737,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     row('Cellphone', val('patient_cell'));
     row('Medical aid', radio('has_aid') === 'no' ? 'None (private)' : [val('aid_scheme'), val('aid_member_no')].filter(Boolean).join(', no. '));
     row('Account holder', radio('payer') === 'other' ? [val('member_first_names'), val('member_surname')].join(' ') : 'The patient');
-    row('Sharing', radio('share') === 'yes' ? 'Yes: ' + [1, 2, 3, 4, 5].map(r => val(`recipient_${r}_name`)).filter(Boolean).join(', ') : 'No');
+    row('Sharing', radio('disclose') === 'yes' ? 'Yes: ' + [1, 2, 3, 4, 5].map(r => val(`recipient_${r}_name`)).filter(Boolean).join(', ') : 'No');
     const j = $('review_jump'); j.innerHTML = '';
     STEPS.slice(0, -1).forEach((s, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = s.dataset.title; b.addEventListener('click', () => go(k)); j.append(b); });
   }
@@ -787,7 +787,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     if (acctSeparate) Object.assign(ag, { account_holder_name: [val('member_first_names'), val('member_surname')].join(' '), account_holder_relationship: val('member_relationship') });
 
     let cd = null;
-    if (radio('share') === 'yes') {
+    if (radio('disclose') === 'yes') {
       cd = { patient_name: fullName, patient_dob_dd: dob[0], patient_dob_mm: dob[1], patient_dob_yyyy: dob[2],
         p2_patient_name: fullName, p2_patient_dob_dd: dob[0], p2_patient_dob_mm: dob[1], p2_patient_dob_yyyy: dob[2],
         [guardian ? 'consent_given_by__parent_or_legal_guardian' : 'consent_given_by__the_patient']: true };

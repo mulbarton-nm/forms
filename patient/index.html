@@ -38,6 +38,11 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--f-body); -webkit-text-size-adjust: 100%; }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 140px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* the sharing list opens from the Yes radio itself (CSS), and from the page script too: two routes, so it can never stay shut */
+.share-box { display: none; }
+.share-box.open, .step:has(input[name=share][value=yes]:checked) .share-box { display: block; }
+.lh-home { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; flex: 1; min-width: 0; }
+.lh-home:hover .lh-name { text-decoration: underline; }
 header.lh { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--brand); }
 header.lh svg { width: 42px; height: auto; flex: none; }
 .lh-name { font: 600 1.05rem/1.2 var(--f-display); color: var(--brand-ink); text-wrap: balance; }
@@ -424,7 +429,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f"><div class="seg" role="radiogroup" aria-label="Share with others">
           <label><input type="radio" name="share" value="no" checked>No, not now</label><label><input type="radio" name="share" value="yes">Yes, choose who and what</label></div></div>
       </div>
-      <div id="share_box" hidden data-fail="You chose “Yes”: please tick what may be shared and add at least one person who may receive it. Or choose “No, not now”.">
+      <div id="share_box" class="share-box" data-fail="You chose “Yes”: please tick what may be shared and add at least one person who may receive it. Or choose “No, not now”.">
         <p class="intro" style="margin:16px 0 0"><b>Two things to do:</b> tick what may be shared, then add who may receive it.</p>
         <p class="l" style="margin:14px 0 4px">1. I give permission for:</p>
         <div class="checks f" id="perms">
@@ -622,7 +627,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     show('member_box', radio('payer') === 'other');
     const askPreg = radio('patient_sex') === 'female' && (age() ?? 99) >= 12; show('q_safety_pregnant', askPreg); show('q_safety_breastfeeding', askPreg);
     show('allergy_f', radio('safety_allergies') === 'yes'); show('prev_f', radio('safety_previous_scans') === 'yes');
-    const share = radio('share') === 'yes'; show('share_box', share); show('decl_share', share); show('valid_f', share && radio('valid') === 'date');
+    const share = radio('share') === 'yes'; $('share_box').classList.toggle('open', share); show('decl_share', share); show('valid_f', share && radio('valid') === 'date');
     const minor = (age() ?? 99) < 18; show('minor_note', minor);
     const g = radio('signer') === 'guardian'; show('g_name_f', g); show('g_rel_f', g);
     const other = radio('payer') === 'other'; show('acct_f', other);
@@ -674,6 +679,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     root.querySelectorAll('.f').forEach(f => f.classList.remove('bad'));
     root.querySelectorAll('[required]').forEach(el => {
       if (el.closest('[hidden]')) return;
+      if (el.closest('#share_box') && radio('share') !== 'yes') return;
       if (el.type === 'radio') { mark(el, !radio(el.name)); return; }
       if (el.type === 'checkbox') { mark(el, !el.checked); return; }
       mark(el, !el.value.trim());
@@ -684,7 +690,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     ['patient_id_number', 'member_id_number'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.idOk(val(id))) mark($(id), true); });
     ['patient_dob', 'member_dob'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.dobOk(val(id))) mark($(id), true); });
     root.querySelectorAll('input[type=email]').forEach(el => { if (!el.closest('[hidden]') && !AINNorm.emailOk(el.value)) { AINNorm.ensureErr(el, 'That email address does not look right.'); mark(el, true); } });
-    if (has($('allow_all')) && radio('share') === 'yes' && !$('share_box').hidden) {
+    if (has($('allow_all')) && radio('share') === 'yes') {
       if (!document.querySelector('.perm:checked')) { mark($('allow_all'), true); first = document.querySelector('.perm'); }
       if (radio('valid') === 'date' && !val('valid_until')) mark($('valid_until'), true);
     }

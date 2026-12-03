@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#22509e">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -251,14 +252,14 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <section class="sec" aria-labelledby="h1s">
       <div class="sec-h"><span class="num">1</span><h2 id="h1s">Patient</h2><span class="note">Inpatients: name, date of birth and ward are enough</span></div>
       <div class="grid">
-        <div class="f s3"><label class="l" for="patient_surname">Surname <span class="req">*</span></label><input type="text" id="patient_surname" autocapitalize="characters" required><span class="err">Enter the patient’s surname.</span></div>
-        <div class="f s3"><label class="l" for="patient_first_names">First name(s) <span class="req">*</span></label><input type="text" id="patient_first_names" autocapitalize="words" required><span class="err">Enter the patient’s first name.</span></div>
-        <div class="f s2 keep"><label class="l" for="patient_dob">Date of birth <span class="req">*</span></label><input type="date" id="patient_dob" required><span class="err">Enter the date of birth.</span></div>
+        <div class="f s3"><label class="l" for="patient_surname">Surname <span class="req">*</span></label><input type="text" id="patient_surname" data-norm="surname" autocapitalize="characters" required><span class="err">Enter the patient’s surname.</span></div>
+        <div class="f s3"><label class="l" for="patient_first_names">First name(s) <span class="req">*</span></label><input type="text" id="patient_first_names" data-norm="name" autocapitalize="words" required><span class="err">Enter the patient’s first name.</span></div>
+        <div class="f s2 keep"><label class="l" for="patient_dob">Date of birth <span class="req">*</span></label><input type="date" id="patient_dob" required><span class="err">Enter a real date of birth (not in the future).</span></div>
         <div class="f s2 keep"><span class="l">Sex</span><div class="seg" role="radiogroup" aria-label="Sex"><label><input type="radio" name="patient_sex" value="M" id="sex_m">M</label><label><input type="radio" name="patient_sex" value="F" id="sex_f">F</label></div></div>
-        <div class="f s2"><label class="l" for="patient_cell">Patient cellphone</label><input type="tel" id="patient_cell" inputmode="tel"></div>
-        <div class="f s3"><label class="l" for="patient_id_number">SA ID or passport number</label><input type="text" id="patient_id_number" inputmode="text"></div>
+        <div class="f s2"><label class="l" for="patient_cell">Patient cellphone</label><input type="tel" id="patient_cell" inputmode="tel"><span class="err">Enter a 10-digit cellphone number.</span></div>
+        <div class="f s3"><label class="l" for="patient_id_number">SA ID or passport number</label><input type="text" id="patient_id_number" data-norm="id" inputmode="text" autocapitalize="characters"><span class="err">That ID number does not look right: an SA ID has 13 digits. For a passport, enter the passport number.</span></div>
         <div class="f s3"><span class="l">Patient type</span><div class="seg" role="radiogroup" aria-label="Patient type"><label><input type="radio" name="patient_type" value="Outpatient" id="type_out" checked>Outpatient</label><label><input type="radio" name="patient_type" value="Inpatient" id="type_in">Inpatient</label></div></div>
-        <div class="f s2" id="ward_f"><label class="l" for="patient_ward">Ward and bed <span class="opt">(inpatients)</span></label><input type="text" id="patient_ward"></div>
+        <div class="f s2" id="ward_f"><label class="l" for="patient_ward">Ward and bed <span class="opt">(inpatients)</span></label><input type="text" id="patient_ward"><span class="err">Enter the ward and bed for an inpatient.</span></div>
         <div class="f s2"><label class="l" for="aid_scheme">Medical aid</label><input type="text" id="aid_scheme"></div>
         <div class="f s2"><label class="l" for="aid_member_no">Membership no. and dep. code</label><input type="text" id="aid_member_no"></div>
       </div>
@@ -347,11 +348,11 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <div class="sec-h"><span class="num">3</span><h2 id="h3s">Clinical information</h2></div>
       <div class="grid">
         <div class="f"><label class="l" for="clinical_features">Clinical features and the question to answer <span class="req">*</span></label><textarea id="clinical_features" required placeholder="Include anything else we should know, e.g. mobility or isolation"></textarea><span class="err">Add the clinical features.</span></div>
-        <div class="f s2"><label class="l" for="clinical_icd10">ICD-10 code(s)</label><input type="text" id="clinical_icd10" autocapitalize="characters"></div>
+        <div class="f s2"><label class="l" for="clinical_icd10">ICD-10 code(s)</label><input type="text" id="clinical_icd10" data-norm="upper" autocapitalize="characters"></div>
         <div class="f s4"><label class="l" for="clinical_previous_imaging">Relevant previous imaging or results <span class="opt">(what, where, when)</span></label><input type="text" id="clinical_previous_imaging"></div>
         <div class="f s2 keep"><label class="l" for="patient_weight">Weight</label><div class="suffix"><input type="number" id="patient_weight" inputmode="decimal" min="0" max="350"><span>kg</span></div></div>
-        <div class="f s4"><span class="l">Pregnant?</span><div class="seg"><label><input type="radio" name="safety_pregnant" value="Yes" id="preg_y">Yes</label><label><input type="radio" name="safety_pregnant" value="No" id="preg_n">No</label><label><input type="radio" name="safety_pregnant" value="N/A" id="preg_na">N/A</label></div></div>
-        <div class="f s2"><span class="l">Breastfeeding?</span><div class="seg"><label><input type="radio" name="safety_breastfeeding" value="Yes" id="bf_y">Yes</label><label><input type="radio" name="safety_breastfeeding" value="No" id="bf_n">No</label></div></div>
+        <div class="f s4"><span class="l">Pregnant? <span class="opt">(female patients)</span></span><div class="seg"><label><input type="radio" name="safety_pregnant" value="Yes" id="preg_y">Yes</label><label><input type="radio" name="safety_pregnant" value="No" id="preg_n">No</label><label><input type="radio" name="safety_pregnant" value="N/A" id="preg_na">N/A</label></div><span class="err">Please answer for a female patient.</span></div>
+        <div class="f s2"><span class="l">Breastfeeding? <span class="opt">(female patients)</span></span><div class="seg"><label><input type="radio" name="safety_breastfeeding" value="Yes" id="bf_y">Yes</label><label><input type="radio" name="safety_breastfeeding" value="No" id="bf_n">No</label></div><span class="err">Please answer for a female patient.</span></div>
         <div class="f s4"><label class="l" for="safety_allergies">Allergies</label><input type="text" id="safety_allergies"></div>
       </div>
     </section>
@@ -359,10 +360,10 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <section class="sec" aria-labelledby="h4s">
       <div class="sec-h"><span class="num">4</span><h2 id="h4s">Referring doctor</h2></div>
       <div class="grid">
-        <div class="f s4"><label class="l" for="referrer_name">Doctor’s name <span class="req">*</span></label><input type="text" id="referrer_name" required placeholder="Dr / Prof"><span class="err">Enter your name.</span></div>
-        <div class="f s2"><label class="l" for="referrer_practice_no">Practice no. <span class="req">*</span></label><input type="text" id="referrer_practice_no" inputmode="numeric" required><span class="err">Enter your practice number.</span></div>
-        <div class="f s2"><label class="l" for="referrer_phone">Cellphone <span class="req">*</span></label><input type="tel" id="referrer_phone" inputmode="tel" required><span class="err">Enter a number we can reach you on.</span></div>
-        <div class="f s2"><label class="l" for="referrer_email">Email for the report</label><input type="email" id="referrer_email" inputmode="email"></div>
+        <div class="f s4"><label class="l" for="referrer_name">Your name <span class="req">*</span></label><input type="text" id="referrer_name" data-norm="name" autocapitalize="words" required placeholder="Dr / Prof"><span class="err">Enter your name.</span></div>
+        <div class="f s2"><label class="l" for="referrer_practice_no">Your practice no. <span class="req">*</span></label><input type="text" id="referrer_practice_no" inputmode="numeric" required><span class="err">Enter your 7-digit practice number.</span></div>
+        <div class="f s2"><label class="l" for="referrer_phone">Your cellphone <span class="req">*</span></label><input type="tel" id="referrer_phone" inputmode="tel" required><span class="err">Enter a 10-digit cellphone number we can reach you on, e.g. 082 123 4567.</span></div>
+        <div class="f s2"><label class="l" for="referrer_email">Your email <span class="opt">(for the report)</span></label><input type="email" id="referrer_email" data-norm="lower" inputmode="email" autocapitalize="none"></div>
         <div class="f s2"><label class="l" for="request_date">Date requested</label><input type="date" id="request_date"></div>
       </div>
       <label class="remember"><input type="checkbox" id="remember">Remember my doctor details on this device (only your own details, never the patient’s)</label>
@@ -388,6 +389,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 </div>
 
 <script src="../js/pdf-lib.min.js"></script>
+<script src="../js/norm.js"></script>
 <script src="../js/fill.js"></script>
 <script src="../js/send.js"></script>
 <script>
@@ -396,7 +398,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   const FORM = {"JC": {"file": "AIN-JC.pdf", "signatures": []}, "AG": {"file": "AIN-AG.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [137.8, 155.8, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [137.8, 182.0, 59.2, 11.0]}, {"name": "account_holder", "page": 2, "rect_mm": [137.8, 204.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [137.8, 227.3, 59.2, 11.0]}]}, "CD": {"file": "AIN-CD.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [91.0, 176.0, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [91.0, 198.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [91.0, 221.4, 59.2, 11.0]}]}, "RQ": {"file": "AIN-RQ.pdf", "signatures": [{"name": "referrer", "page": 1, "rect_mm": [91.0, 267.1, 59.2, 9.0]}]}}.RQ;
   const PDF_BASE = '../forms/';
   const $ = id => document.getElementById(id);
-  const val = id => ($(id)?.value || '').trim();
+  const val = id => { const el = $(id); if (!el) return ''; const v = (el.value || '').trim(); return el.dataset.norm ? AINNorm.fix(el.dataset.norm, v) : v; };
   const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
   const REF = ['referrer_name', 'referrer_practice_no', 'referrer_phone', 'referrer_email'];
   const KEY = 'ain-rq-referrer';
@@ -409,6 +411,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) { REF.forEach(k => { if (r[k]) $(k).value = r[k]; }); $('remember').checked = true; } } catch (e) {}
   $('request_date').value = today();
 
+  AINNorm.attach($('rq')); $('rq').addEventListener('submit', e => e.preventDefault());
   const toggleWard = () => { $('ward_f').style.opacity = radio('patient_type') === 'Inpatient' ? 1 : .55; };
   document.querySelectorAll('input[name=patient_type]').forEach(r => r.addEventListener('change', toggleWard)); toggleWard();
   // ticking a sub-option ticks its scan
@@ -429,15 +432,26 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
   function check() {
     let first = null;
-    document.querySelectorAll('#rq [required]').forEach(el => {
-      const bad = !el.value.trim(); el.closest('.f').classList.toggle('bad', bad); if (bad && !first) first = el; });
+    const mark = (el, bad) => { el.closest('.f').classList.toggle('bad', bad); if (bad && !first) first = el; };
+    document.querySelectorAll('#rq .f').forEach(f => f.classList.remove('bad'));
+    document.querySelectorAll('#rq [required]').forEach(el => mark(el, !el.value.trim()));
+    const idv = val('patient_id_number');
+    if (/^\d{13}$/.test(idv) ? !AINNorm.idOk(idv) : /^\d+$/.test(idv) && (idv.length >= 10 && idv.length !== 13)) mark($('patient_id_number'), true);
+    if (!AINNorm.dobOk(val('patient_dob'))) mark($('patient_dob'), true);
+    if (!AINNorm.phoneOk(val('patient_cell'))) mark($('patient_cell'), true);
+    if (val('referrer_phone') && !AINNorm.phoneOk(val('referrer_phone'))) mark($('referrer_phone'), true);
+    if (val('referrer_practice_no') && AINNorm.digits(val('referrer_practice_no')).length !== 7) mark($('referrer_practice_no'), true);
+    if (!AINNorm.emailOk(val('referrer_email'))) { AINNorm.ensureErr($('referrer_email'), 'That email address does not look right.'); mark($('referrer_email'), true); }
+    if (radio('patient_type') === 'Inpatient' && !val('patient_ward')) mark($('patient_ward'), true);
+    if (radio('patient_sex') === 'F') { if (!radio('safety_pregnant')) mark($('preg_y'), true); if (!radio('safety_breastfeeding')) mark($('bf_y'), true); }
     const noScan = scansChosen().length === 0;
     $('scans').classList.toggle('bad', noScan); $('scans_err').style.display = noScan ? 'block' : 'none';
     if (noScan && !first) first = $('scans');
     if (first) { first.scrollIntoView({ block: 'center' }); if (first.focus) first.focus({ preventScroll: true }); }
     return !first;
   }
-  document.querySelectorAll('#rq [required]').forEach(el => el.addEventListener('input', () => { if (el.value.trim()) el.closest('.f').classList.remove('bad'); }));
+  document.querySelectorAll('#rq input, #rq textarea').forEach(el => el.addEventListener('input', () => { el.closest('.f')?.classList.remove('bad'); }));
+  document.querySelectorAll('#rq input[type=radio]').forEach(el => el.addEventListener('change', () => { el.closest('.f')?.classList.remove('bad'); }));
 
   function message() {
     const L = [];
@@ -445,16 +459,17 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     L.push(`*NUCLEAR MEDICINE SCAN REQUEST*`, `${P.name}`, '');
     add('Date requested', dmy(val('request_date')));
     L.push('', '*Patient*');
-    add('Name', `${val('patient_surname').toUpperCase()}, ${val('patient_first_names')}`);
-    add('Date of birth', dmy(val('patient_dob'))); add('Sex', radio('patient_sex'));
+    add('Name', `${val('patient_surname')}, ${val('patient_first_names')}`);
+    add('Date of birth', dmy(val('patient_dob'))); add('Sex', { M: 'Male', F: 'Female' }[radio('patient_sex')]);
     add('ID / passport', val('patient_id_number')); add('Cell', val('patient_cell'));
     add('Patient type', radio('patient_type') + (radio('patient_type') === 'Inpatient' && val('patient_ward') ? `, ward/bed ${val('patient_ward')}` : ''));
     add('Medical aid', [val('aid_scheme'), val('aid_member_no')].filter(Boolean).join(', no. '));
     L.push('', '*Scan requested*'); scansChosen().forEach(s => L.push('• ' + s));
     L.push('', '*Clinical information*', val('clinical_features'));
     add('ICD-10', val('clinical_icd10')); add('Previous imaging', val('clinical_previous_imaging'));
-    add('Weight', val('patient_weight') && val('patient_weight') + ' kg'); add('Pregnant', radio('safety_pregnant'));
-    add('Breastfeeding', radio('safety_breastfeeding')); add('Allergies', val('safety_allergies'));
+    const safety = [['Weight', val('patient_weight') && val('patient_weight') + ' kg'], ['Pregnant', radio('safety_pregnant')],
+      ['Breastfeeding', radio('safety_breastfeeding')], ['Allergies', val('safety_allergies')]].filter(x => x[1]);
+    if (safety.length) { L.push('', '*Patient safety*'); safety.forEach(x => add(x[0], x[1])); }
     L.push('', '*Referring doctor*');
     add('Name', val('referrer_name')); add('Practice no.', val('referrer_practice_no'));
     add('Cell', val('referrer_phone')); add('Email for report', val('referrer_email'));
@@ -480,19 +495,19 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   $('email').addEventListener('click', () => {
     if (!check()) { status('Some details are missing. They are marked in red.', true); return; }
     remember();
-    const subj = `Scan request: ${val('patient_surname').toUpperCase()}, ${val('patient_first_names')} (${scansChosen().join('; ')})`;
+    const subj = `Scan request: ${val('patient_surname')}, ${val('patient_first_names')} (${scansChosen().join('; ')})`;
     location.href = `mailto:${P.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(message().replace(/\*/g, ''))}`;
     status('Your email app opened with the request. Check it and press send there. Press Clear for the next patient.');
   });
   // PDF: the practice's own AIN-RQ form, filled in on this device (same field names as the paper form, fields.json)
   const digits = s => String(s || '').replace(/\D/g, '');
-  const phone10 = s => { let d = digits(s); if (d.startsWith('27') && d.length === 11) d = '0' + d.slice(2); return d; };
+  const phone10 = AINNorm.phoneNorm;
   function pdfValues() {
     const v = {}; const put = (k, x) => { if (x) v[k] = x; };
     ['patient_first_names', 'aid_scheme', 'aid_member_no', 'patient_ward', 'clinical_features', 'clinical_icd10', 'clinical_previous_imaging',
      'patient_weight', 'safety_allergies', 'referrer_name', 'referrer_email', 'scan_other_detail'].forEach(k => put(k, val(k)));
-    put('patient_surname', val('patient_surname').toUpperCase());
-    put('patient_id_number', val('patient_id_number').replace(/\s/g, '').toUpperCase());
+    put('patient_surname', val('patient_surname'));
+    put('patient_id_number', val('patient_id_number'));
     put('patient_cell', phone10(val('patient_cell'))); put('referrer_phone', phone10(val('referrer_phone')));
     put('referrer_practice_no', digits(val('referrer_practice_no')));
     [['patient_dob', 'patient_dob'], ['request_date', 'request_date']].forEach(([id, n]) => { const p = val(id).split('-'); if (p.length === 3) { v[n + '_yyyy'] = p[0]; v[n + '_mm'] = p[1]; v[n + '_dd'] = p[2]; } });
@@ -508,7 +523,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       const r = await fetch(PDF_BASE + FORM.file); if (!r.ok) throw new Error('form ' + r.status);
       const f = await AINFill.fill(new Uint8Array(await r.arrayBuffer()), pdfValues(), {}, []);
       if (f.missing.length) console.warn('fields not on the form:', f.missing);
-      const who = `${val('patient_surname').toUpperCase()}, ${val('patient_first_names')}`;
+      const who = `${val('patient_surname')}, ${val('patient_first_names')}`;
       const bytes = await AINFill.merge([f.doc], { title: `Scan request: ${who}`, author: val('referrer_name'), subject: 'Nuclear medicine scan request' });
       AINSend.open({ bytes, P, filename: `Scan request - ${who.replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim()}.pdf`,
         shareText: `Scan request for ${who}`, waText: `Scan request for ${who} (PDF attached).`, subject: `Scan request: ${who} (${scansChosen().join('; ')})` });
@@ -524,8 +539,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
   const demo = $('demo');
   if (demo) demo.addEventListener('click', () => {
-    const d = { patient_surname: 'EXAMPLE', patient_first_names: 'Test Patient', patient_dob: '1968-04-12', patient_cell: '082 000 0000',
-      patient_id_number: '6804125000080', aid_scheme: 'Example Health', aid_member_no: '123456789, 01', patient_ward: 'Ward 3, bed 12',
+    const d = { patient_surname: 'EXAMPLE', patient_first_names: 'Test Patient', patient_dob: '1980-01-01', patient_cell: '082 000 0000',
+      patient_id_number: '8001015009087', aid_scheme: 'Example Health', aid_member_no: '123456789, 01', patient_ward: 'Ward 3, bed 12',
       clinical_features: 'Example only. Known prostate carcinoma, new lower back pain. ?Bone metastases.', clinical_icd10: 'C61',
       clinical_previous_imaging: 'MRI spine, Oct 2026', patient_weight: '84', safety_allergies: 'None known',
       referrer_name: 'Dr Example Referrer', referrer_practice_no: '0000000', referrer_phone: '083 000 0000', referrer_email: 'doctor@example.com' };

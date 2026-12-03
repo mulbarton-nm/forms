@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#22509e">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -258,13 +259,13 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <div class="grid">
         <div class="f s2 keep"><label class="l" for="patient_title">Title</label><select id="patient_title" name="patient_title_sel">
           <option value=""></option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Dr</option><option>Prof</option><option>Master</option></select></div>
-        <div class="f s3"><label class="l" for="patient_first_names">First name(s) <span class="req">*</span></label><input type="text" id="patient_first_names" autocomplete="given-name" autocapitalize="words" required><span class="err">Enter the first name(s).</span></div>
-        <div class="f s3"><label class="l" for="patient_surname">Surname <span class="req">*</span></label><input type="text" id="patient_surname" autocomplete="family-name" autocapitalize="words" required><span class="err">Enter the surname.</span></div>
-        <div class="f s2 keep"><label class="l" for="patient_dob">Date of birth <span class="req">*</span></label><input type="date" id="patient_dob" autocomplete="bday" required><span class="err">Enter the date of birth.</span></div>
-        <div class="f s2"><span class="l">Sex</span><div class="seg" role="radiogroup" aria-label="Sex"><label><input type="radio" name="patient_sex" value="male">Male</label><label><input type="radio" name="patient_sex" value="female">Female</label></div></div>
-        <div class="f s2"><label class="l" for="patient_initials">Initials</label><input type="text" id="patient_initials" autocapitalize="characters" maxlength="8"></div>
-        <div class="f s3"><label class="l" for="patient_id_number">South African ID number</label><input type="text" id="patient_id_number" inputmode="numeric" maxlength="13" data-digits="13"><span class="err">An SA ID number has 13 digits. If you have no SA ID, use the passport box.</span></div>
-        <div class="f s3"><label class="l" for="patient_passport">Or passport no. and country <span class="opt">(if no SA ID)</span></label><input type="text" id="patient_passport"><span class="err">Enter an SA ID number or a passport number.</span></div>
+        <div class="f s3"><label class="l" for="patient_first_names">First name(s) <span class="req">*</span></label><input type="text" id="patient_first_names" data-norm="name" autocomplete="given-name" autocapitalize="words" required><span class="err">Enter the first name(s).</span></div>
+        <div class="f s3"><label class="l" for="patient_surname">Surname <span class="req">*</span></label><input type="text" id="patient_surname" data-norm="surname" autocomplete="family-name" autocapitalize="characters" required><span class="err">Enter the surname.</span></div>
+        <div class="f s2 keep"><label class="l" for="patient_dob">Date of birth <span class="req">*</span></label><input type="date" id="patient_dob" autocomplete="bday" required><span class="err">Enter a real date of birth (not in the future).</span></div>
+        <div class="f s2"><span class="l">Sex <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Sex"><label><input type="radio" name="patient_sex" value="male" required>Male</label><label><input type="radio" name="patient_sex" value="female">Female</label></div><span class="err">Choose one.</span></div>
+        <div class="f s2"><label class="l" for="patient_initials">Initials</label><input type="text" id="patient_initials" data-norm="initials" autocapitalize="characters" maxlength="8"></div>
+        <div class="f s3"><label class="l" for="patient_id_number">South African ID number <span class="opt">(or a passport number)</span></label><input type="text" id="patient_id_number" data-norm="id" inputmode="numeric" maxlength="13" data-digits="13"><span class="err">That ID number does not look right. It has 13 digits: please check it. If you have no SA ID, use the passport box.</span></div>
+        <div class="f s3"><label class="l" for="patient_passport">Passport number and country <span class="opt">(only if no SA ID)</span></label><input type="text" id="patient_passport" data-norm="id"><span class="err">Enter an SA ID number or a passport number.</span></div>
       </div>
     </section>
     </div>
@@ -275,10 +276,10 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f s2"><label class="l" for="patient_cell">Cellphone <span class="req">*</span></label><input type="tel" id="patient_cell" autocomplete="tel-national" inputmode="tel" required data-phone><span class="err">Enter a 10-digit cellphone number, e.g. 082 123 4567.</span></div>
         <div class="f s2"><label class="l" for="patient_alt_phone">Alternative number</label><input type="tel" id="patient_alt_phone" inputmode="tel" data-phone><span class="err">Enter a 10-digit number, e.g. 011 123 4567.</span></div>
         <div class="f s2"><label class="l" for="patient_language">Preferred language</label><input type="text" id="patient_language" placeholder="English"></div>
-        <div class="f s4"><label class="l" for="patient_email">Email address</label><input type="email" id="patient_email" autocomplete="email" inputmode="email"></div>
+        <div class="f s4"><label class="l" for="patient_email">Email address</label><input type="email" id="patient_email" data-norm="lower" autocomplete="email" inputmode="email"></div>
         <div class="f s4"><label class="l" for="patient_address">Residential address</label><textarea id="patient_address" autocomplete="street-address" style="min-height:70px"></textarea></div>
         <div class="f s2 keep"><label class="l" for="patient_postal_code">Postal code</label><input type="text" id="patient_postal_code" autocomplete="postal-code" inputmode="numeric" maxlength="4" data-digits="4"><span class="err">4 digits.</span></div>
-        <div class="f s2"><label class="l" for="nok_name">Next of kin / emergency contact</label><input type="text" id="nok_name"></div>
+        <div class="f s2"><label class="l" for="nok_name">Next of kin / emergency contact</label><input type="text" id="nok_name" data-norm="name"></div>
         <div class="f s2"><label class="l" for="nok_relationship">Their relationship to the patient</label><input type="text" id="nok_relationship"></div>
         <div class="f s2"><label class="l" for="nok_cell">Their cellphone</label><input type="tel" id="nok_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
       </div>
@@ -298,29 +299,29 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f s3"><label class="l" for="aid_plan">Plan / option</label><input type="text" id="aid_plan"></div>
         <div class="f s4"><label class="l" for="aid_member_no">Membership number <span class="req">*</span></label><input type="text" id="aid_member_no" required><span class="err">Enter the membership number.</span></div>
         <div class="f s2 keep"><label class="l" for="aid_dependant_code">Dependant code</label><input type="text" id="aid_dependant_code" inputmode="numeric" maxlength="2" placeholder="00"></div>
-        <div class="f"><span class="l">The patient is the main member’s <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Relationship to main member">
-          <label><input type="radio" name="aid_relationship" value="self" required>Self (patient is the main member)</label><label><input type="radio" name="aid_relationship" value="spouse_partner">Spouse / partner</label><label><input type="radio" name="aid_relationship" value="child">Child</label><label><input type="radio" name="aid_relationship" value="other">Other</label></div><span class="err">Choose one.</span></div>
+        <div class="f"><span class="l">How is the patient related to the main member? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Relationship to main member">
+          <label><input type="radio" name="aid_relationship" value="self" required>Self (the patient is the main member)</label><label><input type="radio" name="aid_relationship" value="spouse_partner">Spouse / partner</label><label><input type="radio" name="aid_relationship" value="child">Child</label><label><input type="radio" name="aid_relationship" value="other">Other</label></div><span class="err">Choose one.</span></div>
       </div>
     </section>
 
     <!-- 3 main member / account -->
     <section class="sec" aria-labelledby="s3">
-      <div class="sec-h"><h2 id="s3">Main member / person responsible for the account</h2></div>
+      <div class="sec-h"><h2 id="s3">Person responsible for the account</h2></div>
       <div class="grid">
-        <div class="f"><span class="l">Who is it? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Account holder">
+        <div class="f"><span class="l">Who is responsible for the account? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Account holder">
           <label><input type="radio" name="payer" value="patient" required>The patient</label><label><input type="radio" name="payer" value="other">Someone else</label></div><span class="err">Choose one.</span></div>
       </div>
       <div class="grid" id="member_box" hidden style="margin-top:14px">
-        <div class="f s2 keep"><label class="l" for="member_title">Title</label><input type="text" id="member_title" placeholder="Mr, Ms…"></div>
-        <div class="f s2"><label class="l" for="member_first_names">First name(s) <span class="req">*</span></label><input type="text" id="member_first_names" autocapitalize="words" required><span class="err">Enter their first name(s).</span></div>
-        <div class="f s2"><label class="l" for="member_surname">Surname <span class="req">*</span></label><input type="text" id="member_surname" autocapitalize="words" required><span class="err">Enter their surname.</span></div>
+        <div class="f s2 keep"><label class="l" for="member_title">Title</label><select id="member_title"><option value=""></option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Dr</option><option>Prof</option><option>Master</option></select></div>
+        <div class="f s2"><label class="l" for="member_first_names">First name(s) <span class="req">*</span></label><input type="text" id="member_first_names" data-norm="name" autocapitalize="words" required><span class="err">Enter their first name(s).</span></div>
+        <div class="f s2"><label class="l" for="member_surname">Surname <span class="req">*</span></label><input type="text" id="member_surname" data-norm="surname" autocapitalize="characters" required><span class="err">Enter their surname.</span></div>
         <div class="f s2 keep"><label class="l" for="member_dob">Date of birth</label><input type="date" id="member_dob"></div>
-        <div class="f s2"><label class="l" for="member_id_number">SA ID number</label><input type="text" id="member_id_number" inputmode="numeric" maxlength="13" data-digits="13"><span class="err">13 digits.</span></div>
-        <div class="f s2"><label class="l" for="member_passport">Or passport no. and country</label><input type="text" id="member_passport"></div>
+        <div class="f s2"><label class="l" for="member_id_number">SA ID number</label><input type="text" id="member_id_number" data-norm="id" inputmode="numeric" maxlength="13" data-digits="13"><span class="err">That ID number does not look right (13 digits).</span></div>
+        <div class="f s2"><label class="l" for="member_passport">Or passport number and country</label><input type="text" id="member_passport" data-norm="id"></div>
         <div class="f s2"><label class="l" for="member_cell">Cellphone <span class="req">*</span></label><input type="tel" id="member_cell" inputmode="tel" required data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
         <div class="f s2"><label class="l" for="member_work_phone">Work / alternative number</label><input type="tel" id="member_work_phone" inputmode="tel" data-phone><span class="err">Enter a 10-digit number.</span></div>
         <div class="f s2"><label class="l" for="member_relationship">Relationship to the patient</label><input type="text" id="member_relationship" placeholder="e.g. mother, husband"></div>
-        <div class="f s3"><label class="l" for="member_email">Email <span class="opt">(accounts are sent here)</span></label><input type="email" id="member_email" inputmode="email"></div>
+        <div class="f s3"><label class="l" for="member_email">Email <span class="opt">(accounts are sent here)</span></label><input type="email" id="member_email" data-norm="lower" inputmode="email"></div>
         <div class="f s3"><label class="l" for="member_employer">Employer and occupation</label><input type="text" id="member_employer"></div>
         <div class="f s4"><label class="l" for="member_address">Address <span class="opt">(only if different from the patient)</span></label><textarea id="member_address" style="min-height:70px"></textarea></div>
         <div class="f s2 keep"><label class="l" for="member_postal_code">Postal code</label><input type="text" id="member_postal_code" inputmode="numeric" maxlength="4" data-digits="4"><span class="err">4 digits.</span></div>
@@ -336,15 +337,15 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f s2 keep"><label class="l" for="safety_weight">Weight</label><div class="suffix"><input type="number" id="safety_weight" inputmode="decimal" min="1" max="350"><span>kg</span></div></div>
         <div class="f s2 keep"><label class="l" for="safety_height">Height</label><div class="suffix"><input type="number" id="safety_height" inputmode="numeric" min="30" max="250"><span>cm</span></div></div>
         <div class="f s2"></div>
-        <div class="f s3"><span class="l">Are you, or could you be, pregnant?</span><div class="seg" role="radiogroup" aria-label="Are you, or could you be, pregnant?"><label><input type="radio" name="safety_pregnant" value="yes">Yes</label><label><input type="radio" name="safety_pregnant" value="no">No</label><label><input type="radio" name="safety_pregnant" value="not_sure">Not sure</label><label><input type="radio" name="safety_pregnant" value="not_applicable">Not applicable</label></div></div>
-        <div class="f s3"><span class="l">Are you breastfeeding?</span><div class="seg" role="radiogroup" aria-label="Are you breastfeeding?"><label><input type="radio" name="safety_breastfeeding" value="yes">Yes</label><label><input type="radio" name="safety_breastfeeding" value="no">No</label></div></div>
-        <div class="f s3"><span class="l">Are you diabetic?</span><div class="seg" role="radiogroup" aria-label="Are you diabetic?"><label><input type="radio" name="safety_diabetic" value="yes">Yes</label><label><input type="radio" name="safety_diabetic" value="no">No</label></div></div>
-        <div class="f s3"><span class="l">Uneasy in small spaces?</span><div class="seg" role="radiogroup" aria-label="Uneasy in small spaces?"><label><input type="radio" name="safety_claustrophobic" value="yes">Yes</label><label><input type="radio" name="safety_claustrophobic" value="no">No</label></div></div>
-        <div class="f s3"><span class="l">Any allergies?</span><div class="seg" role="radiogroup" aria-label="Any allergies?"><label><input type="radio" name="safety_allergies" value="no">No</label><label><input type="radio" name="safety_allergies" value="yes">Yes</label></div></div>
-        <div class="f s3"><span class="l">Scans at another facility before?</span><div class="seg" role="radiogroup" aria-label="Scans at another facility before?"><label><input type="radio" name="safety_previous_scans" value="no">No</label><label><input type="radio" name="safety_previous_scans" value="yes">Yes</label></div></div>
-        <div class="f" id="allergy_f" hidden><label class="l" for="safety_allergies_detail">Allergic to what?</label><input type="text" id="safety_allergies_detail"></div>
+        <div class="f s3" id="q_safety_pregnant" hidden><span class="l">Are you, or could you be, pregnant? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Are you, or could you be, pregnant?"><label><input type="radio" name="safety_pregnant" value="yes" required>Yes</label><label><input type="radio" name="safety_pregnant" value="no">No</label><label><input type="radio" name="safety_pregnant" value="not_sure">Not sure</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_breastfeeding" hidden><span class="l">Are you breastfeeding? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Are you breastfeeding?"><label><input type="radio" name="safety_breastfeeding" value="yes" required>Yes</label><label><input type="radio" name="safety_breastfeeding" value="no">No</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_diabetic"><span class="l">Do you have diabetes?</span><div class="seg" role="radiogroup" aria-label="Do you have diabetes?"><label><input type="radio" name="safety_diabetic" value="yes">Yes</label><label><input type="radio" name="safety_diabetic" value="no">No</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_claustrophobic"><span class="l">Do you feel uneasy in small, closed spaces?</span><div class="seg" role="radiogroup" aria-label="Do you feel uneasy in small, closed spaces?"><label><input type="radio" name="safety_claustrophobic" value="yes">Yes</label><label><input type="radio" name="safety_claustrophobic" value="no">No</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_allergies"><span class="l">Do you have any allergies? <span class="req">*</span></span><div class="seg" role="radiogroup" aria-label="Do you have any allergies?"><label><input type="radio" name="safety_allergies" value="no" required>No</label><label><input type="radio" name="safety_allergies" value="yes">Yes</label></div><span class="err">Choose one.</span></div>
+        <div class="f s3" id="q_safety_previous_scans"><span class="l">Have you had scans at another hospital or practice before?</span><div class="seg" role="radiogroup" aria-label="Have you had scans at another hospital or practice before?"><label><input type="radio" name="safety_previous_scans" value="no">No</label><label><input type="radio" name="safety_previous_scans" value="yes">Yes</label></div><span class="err">Choose one.</span></div>
+        <div class="f" id="allergy_f" hidden><label class="l" for="safety_allergies_detail">What are you allergic to? <span class="req">*</span></label><input type="text" id="safety_allergies_detail" required><span class="err">Please say what you are allergic to.</span></div>
         <div class="f" id="prev_f" hidden><label class="l" for="safety_previous_scans_detail">Which scan, where and when? <span class="opt">(we may ask for the images to compare)</span></label><input type="text" id="safety_previous_scans_detail"></div>
-        <div class="f"><label class="l" for="safety_other">Anything else we should know? <span class="opt">(e.g. wheelchair, hearing, medication, recent X-ray contrast)</span></label><input type="text" id="safety_other"></div>
+        <div class="f"><label class="l" for="safety_other">Anything else we should know? <span class="opt">(e.g. wheelchair, hearing problems, medication, recent X-ray contrast)</span></label><input type="text" id="safety_other"></div>
       </div>
     </section>
 
@@ -352,9 +353,9 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <section class="sec" aria-labelledby="s4">
       <div class="sec-h"><h2 id="s4">Referring doctor</h2><span class="note">If you know them</span></div>
       <div class="grid">
-        <div class="f s3"><label class="l" for="referrer_name">Doctor who sent you</label><input type="text" id="referrer_name" placeholder="Dr / Prof"></div>
-        <div class="f s3"><label class="l" for="referrer_phone">Their telephone</label><input type="tel" id="referrer_phone" inputmode="tel"></div>
-        <div class="f s3"><label class="l" for="referrer_email">Their email <span class="opt">(for the report)</span></label><input type="email" id="referrer_email" inputmode="email"></div>
+        <div class="f s3"><label class="l" for="referrer_name">Doctor who sent you</label><input type="text" id="referrer_name" data-norm="name" placeholder="Dr / Prof"></div>
+        <div class="f s3"><label class="l" for="referrer_phone">Their phone number</label><input type="tel" id="referrer_phone" inputmode="tel"></div>
+        <div class="f s3"><label class="l" for="referrer_email">Their email <span class="opt">(for the report)</span></label><input type="email" id="referrer_email" data-norm="lower" inputmode="email"></div>
         <div class="f s3"><label class="l" for="report_copy_to">Also send a copy to <span class="opt">(e.g. your GP)</span></label><input type="text" id="report_copy_to"></div>
       </div>
     </section>
@@ -364,7 +365,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     <!-- 6 agreement -->
     <section class="sec" aria-labelledby="s6">
       <div class="sec-h"><h2 id="s6">Patient agreement</h2><span class="note">Consent, privacy and payment terms</span></div>
-      <p class="intro" style="margin-bottom:4px">Please read each part (tap <b>Read</b>) and tick to agree. Ask us about anything that is unclear.</p>
+      <p class="intro" style="margin-bottom:4px">Please open and read each part (tap <b>Read</b>), then tick to agree. Ask us about anything that is unclear.</p>
       <div class="callout">Before your scan, tell the radiographer if you are or might be pregnant, are breastfeeding, or have any allergies.</div>
       <div class="f" style="margin-top:4px">
         <details class="clause"><summary><span class="num" style="width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none">1</span><span>Your scan or therapy<span style="display:block;font-weight:400;color:var(--muted);font-size:.8rem">Informed consent</span></span></summary>
@@ -376,8 +377,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <li data-n="1.5">I will follow the aftercare and radiation safety instructions I am given, for example drinking extra fluids and limiting close contact with babies and pregnant women for the time advised.</li>
           </ol>
         </details>
-        <label class="agree"><input type="checkbox" id="agree_consent" required>I have read part 1, “Your scan or therapy”, and I agree.</label>
-        <span class="err">Please read and tick part 1.</span>
+        <label class="agree"><input type="checkbox" id="agree_consent" data-part="1" required>I have read part 1, “Your scan or therapy”, and I agree.</label>
+        <span class="err">Please read part 1 and tick the box.</span>
       </div>
       <div class="f" style="margin-top:4px">
         <details class="clause"><summary><span class="num" style="width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none">2</span><span>Your privacy and medical records<span style="display:block;font-weight:400;color:var(--muted);font-size:.8rem">POPIA</span></span></summary>
@@ -391,8 +392,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <li data-n="2.7">Sharing information with anyone else, such as family, an employer or an insurer, needs the separate <b>Consent to Share Medical Information</b> form (AIN-CD).</li>
           </ol>
         </details>
-        <label class="agree"><input type="checkbox" id="agree_privacy" required>I have read part 2, “Your privacy and medical records”, and I agree.</label>
-        <span class="err">Please read and tick part 2.</span>
+        <label class="agree"><input type="checkbox" id="agree_privacy" data-part="2" required>I have read part 2, “Your privacy and medical records”, and I agree.</label>
+        <span class="err">Please read part 2 and tick the box.</span>
       </div>
       <div class="f" style="margin-top:4px">
         <details class="clause"><summary><span class="num" style="width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none">3</span><span>Fees and payment<span style="display:block;font-weight:400;color:var(--muted);font-size:.8rem">Medical aid and private accounts</span></span></summary>
@@ -406,8 +407,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <li data-n="3.7">As long as the practice receives the payments agreed in the payment plan, it will not take any further collection action on the account.</li>
           </ol>
         </details>
-        <label class="agree"><input type="checkbox" id="agree_payment" required>I have read part 3, “Fees and payment”, and I agree.</label>
-        <span class="err">Please read and tick part 3.</span>
+        <label class="agree"><input type="checkbox" id="agree_payment" data-part="3" required>I have read part 3, “Fees and payment”, and I agree.</label>
+        <span class="err">Please read part 3 and tick the box.</span>
       </div>
     </section>
 
@@ -421,9 +422,11 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <div class="f"><div class="seg" role="radiogroup" aria-label="Share with others">
           <label><input type="radio" name="share" value="no" checked>No, not now</label><label><input type="radio" name="share" value="yes">Yes, choose who and what</label></div></div>
       </div>
-      <div id="share_box" hidden>
-        <p class="l" style="margin:16px 0 4px">I give permission for:</p>
+      <div id="share_box" hidden data-fail="You chose “Yes”: please tick what may be shared and add at least one person who may receive it. Or choose “No, not now”.">
+        <p class="intro" style="margin:16px 0 0"><b>Two things to do:</b> tick what may be shared, then add who may receive it.</p>
+        <p class="l" style="margin:14px 0 4px">1. I give permission for:</p>
         <div class="checks f" id="perms">
+          <span class="err">Tick at least one box, or choose “No, not now” above.</span>
           <div class="grp">Family and friends</div>
           <label><input type="checkbox" id="allow_family_sit_in" class="perm"><span><b>Sit in on consultations or procedures</b><span class="d">The information will then no longer be confidential between only the patient and the healthcare professional.</span></span></label>
           <label><input type="checkbox" id="allow_family_updates" class="perm"><span><b>Receive updates on how the patient is doing after the procedure</b></span></label>
@@ -437,52 +440,51 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <label><input type="checkbox" id="allow_medico_legal" class="perm"><span><b>Medico-legal reports</b><span class="d">A medico-legal report, a second-opinion report or a report to an attorney.</span></span></label>
           <label><input type="checkbox" id="allow_other_health_professionals" class="perm"><span><b>Other health professionals and hospital staff</b><span class="d">At the discretion of Dr A Ismail.</span></span></label>
           <label><input type="checkbox" id="allow_all"><span><b>All of the above</b></span></label>
-          <span class="err">Tick at least one, or choose “No, not now” above.</span>
         </div>
-        <p class="l" style="margin:18px 0 0">Who may receive it</p>
+        <p class="l" style="margin:18px 0 0">2. Who may receive it</p>
         <div class="recip" id="recip_1">
           <div class="n">Person 1</div>
           <div class="grid">
-            <div class="f s3"><label class="l" for="recipient_1_name">Name and surname <span class="req">*</span></label><input type="text" id="recipient_1_name" required><span class="err">Add at least one person.</span></div>
+            <div class="f s3"><label class="l" for="recipient_1_name">Name and surname <span class="req">*</span></label><input type="text" id="recipient_1_name" data-norm="name" required><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_1_role">Role or relationship</label><input type="text" id="recipient_1_role" placeholder="e.g. spouse, employer, insurer"></div>
             <div class="f s3"><label class="l" for="recipient_1_cell">Cellphone</label><input type="tel" id="recipient_1_cell" inputmode="tel"></div>
-            <div class="f s3"><label class="l" for="recipient_1_email">Email</label><input type="email" id="recipient_1_email" inputmode="email"></div>
+            <div class="f s3"><label class="l" for="recipient_1_email">Email</label><input type="email" id="recipient_1_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
         <div class="recip" id="recip_2" hidden>
           <div class="n">Person 2</div>
           <div class="grid">
-            <div class="f s3"><label class="l" for="recipient_2_name">Name and surname</label><input type="text" id="recipient_2_name"><span class="err">Add at least one person.</span></div>
+            <div class="f s3"><label class="l" for="recipient_2_name">Name and surname</label><input type="text" id="recipient_2_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_2_role">Role or relationship</label><input type="text" id="recipient_2_role" placeholder="e.g. spouse, employer, insurer"></div>
             <div class="f s3"><label class="l" for="recipient_2_cell">Cellphone</label><input type="tel" id="recipient_2_cell" inputmode="tel"></div>
-            <div class="f s3"><label class="l" for="recipient_2_email">Email</label><input type="email" id="recipient_2_email" inputmode="email"></div>
+            <div class="f s3"><label class="l" for="recipient_2_email">Email</label><input type="email" id="recipient_2_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
         <div class="recip" id="recip_3" hidden>
           <div class="n">Person 3</div>
           <div class="grid">
-            <div class="f s3"><label class="l" for="recipient_3_name">Name and surname</label><input type="text" id="recipient_3_name"><span class="err">Add at least one person.</span></div>
+            <div class="f s3"><label class="l" for="recipient_3_name">Name and surname</label><input type="text" id="recipient_3_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_3_role">Role or relationship</label><input type="text" id="recipient_3_role" placeholder="e.g. spouse, employer, insurer"></div>
             <div class="f s3"><label class="l" for="recipient_3_cell">Cellphone</label><input type="tel" id="recipient_3_cell" inputmode="tel"></div>
-            <div class="f s3"><label class="l" for="recipient_3_email">Email</label><input type="email" id="recipient_3_email" inputmode="email"></div>
+            <div class="f s3"><label class="l" for="recipient_3_email">Email</label><input type="email" id="recipient_3_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
         <div class="recip" id="recip_4" hidden>
           <div class="n">Person 4</div>
           <div class="grid">
-            <div class="f s3"><label class="l" for="recipient_4_name">Name and surname</label><input type="text" id="recipient_4_name"><span class="err">Add at least one person.</span></div>
+            <div class="f s3"><label class="l" for="recipient_4_name">Name and surname</label><input type="text" id="recipient_4_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_4_role">Role or relationship</label><input type="text" id="recipient_4_role" placeholder="e.g. spouse, employer, insurer"></div>
             <div class="f s3"><label class="l" for="recipient_4_cell">Cellphone</label><input type="tel" id="recipient_4_cell" inputmode="tel"></div>
-            <div class="f s3"><label class="l" for="recipient_4_email">Email</label><input type="email" id="recipient_4_email" inputmode="email"></div>
+            <div class="f s3"><label class="l" for="recipient_4_email">Email</label><input type="email" id="recipient_4_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
         <div class="recip" id="recip_5" hidden>
           <div class="n">Person 5</div>
           <div class="grid">
-            <div class="f s3"><label class="l" for="recipient_5_name">Name and surname</label><input type="text" id="recipient_5_name"><span class="err">Add at least one person.</span></div>
+            <div class="f s3"><label class="l" for="recipient_5_name">Name and surname</label><input type="text" id="recipient_5_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_5_role">Role or relationship</label><input type="text" id="recipient_5_role" placeholder="e.g. spouse, employer, insurer"></div>
             <div class="f s3"><label class="l" for="recipient_5_cell">Cellphone</label><input type="tel" id="recipient_5_cell" inputmode="tel"></div>
-            <div class="f s3"><label class="l" for="recipient_5_email">Email</label><input type="email" id="recipient_5_email" inputmode="email"></div>
+            <div class="f s3"><label class="l" for="recipient_5_email">Email</label><input type="email" id="recipient_5_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
         <button type="button" class="ghost" id="add_recip" style="margin-top:10px;min-height:40px;padding:6px 16px;font-size:.9rem">Add another person</button>
@@ -509,9 +511,9 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <label><input type="radio" name="signer" value="patient" required>The patient</label><label><input type="radio" name="signer" value="guardian">Parent, guardian or representative</label></div>
           <span class="err" id="signer_err">Choose who is signing.</span></div>
         <div class="f" id="minor_note" hidden><div class="callout">The patient is under 18, so a parent or legal guardian signs (they sign the payment terms for anyone under 18).</div></div>
-        <div class="f s3" id="g_name_f" hidden><label class="l" for="guardian_name">Your full name and surname <span class="req">*</span></label><input type="text" id="guardian_name" required autocapitalize="words"><span class="err">Enter your name.</span></div>
+        <div class="f s3" id="g_name_f" hidden><label class="l" for="guardian_name">Your full name and surname <span class="req">*</span></label><input type="text" id="guardian_name" data-norm="name" required autocapitalize="words"><span class="err">Enter your name.</span></div>
         <div class="f s3" id="g_rel_f" hidden><label class="l" for="guardian_relationship">Your relationship to the patient <span class="req">*</span></label><input type="text" id="guardian_relationship" required placeholder="e.g. mother, legal guardian"><span class="err">Enter your relationship to the patient.</span></div>
-        <div class="f s3"><label class="l" for="signed_at">Signed at <span class="opt">(town or suburb)</span> <span class="req">*</span></label><input type="text" id="signed_at" required autocapitalize="words" placeholder="e.g. Mulbarton"><span class="err">Enter where you are signing.</span></div>
+        <div class="f s3"><label class="l" for="signed_at">Signed at <span class="opt">(town or suburb)</span> <span class="req">*</span></label><input type="text" id="signed_at" data-norm="name" required autocapitalize="words" placeholder="e.g. Mulbarton"><span class="err">Enter where you are signing.</span></div>
         <div class="f s3"><span class="l">Date</span><input type="text" id="sign_date_show" readonly tabindex="-1" aria-readonly="true"></div>
         <div class="f">
           <div class="callout" style="margin:4px 0 8px">I have read this agreement, or had it read and explained to me, in a language I understand. I have had the chance to ask questions, and I agree to its terms<span id="decl_share" hidden>, and I give consent to share the information I chose in part 7 with the people listed</span>.</div>
@@ -551,6 +553,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 </div>
 
 <script src="../js/pdf-lib.min.js"></script>
+<script src="../js/norm.js"></script>
 <script src="../js/fill.js"></script>
 <script src="../js/send.js"></script>
 <script>
@@ -559,10 +562,10 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   const FORMS = {"JC": {"file": "AIN-JC.pdf", "signatures": []}, "AG": {"file": "AIN-AG.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [137.8, 155.8, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [137.8, 182.0, 59.2, 11.0]}, {"name": "account_holder", "page": 2, "rect_mm": [137.8, 204.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [137.8, 227.3, 59.2, 11.0]}]}, "CD": {"file": "AIN-CD.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [91.0, 176.0, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [91.0, 198.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [91.0, 221.4, 59.2, 11.0]}]}, "RQ": {"file": "AIN-RQ.pdf", "signatures": [{"name": "referrer", "page": 1, "rect_mm": [91.0, 267.1, 59.2, 9.0]}]}};   // {code: {file, signatures}} from Output/v<ver>/fields.json
   const PDF_BASE = '../forms/';
   const $ = id => document.getElementById(id);
-  const val = id => ($(id)?.value || '').trim();
+  const val = id => { const el = $(id); if (!el) return ''; const v = (el.value || '').trim(); return el.dataset.norm ? AINNorm.fix(el.dataset.norm, v) : v; };
   const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
   const digits = s => String(s || '').replace(/\D/g, '');
-  const phone = s => { let d = digits(s); if (d.startsWith('27') && d.length === 11) d = '0' + d.slice(2); return d; };
+  const phone = AINNorm.phoneNorm;
   const pad2 = n => String(n).padStart(2, '0');
   const now = new Date();
   const todayParts = [pad2(now.getDate()), pad2(now.getMonth() + 1), String(now.getFullYear())];
@@ -615,6 +618,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     const aid = radio('has_aid'); show('aid_box', aid === 'yes');
     const rel = radio('aid_relationship');
     show('member_box', radio('payer') === 'other');
+    const askPreg = radio('patient_sex') === 'female' && (age() ?? 99) >= 12; show('q_safety_pregnant', askPreg); show('q_safety_breastfeeding', askPreg);
     show('allergy_f', radio('safety_allergies') === 'yes'); show('prev_f', radio('safety_previous_scans') === 'yes');
     const share = radio('share') === 'yes'; show('share_box', share); show('decl_share', share); show('valid_f', share && radio('valid') === 'date');
     const minor = (age() ?? 99) < 18; show('minor_note', minor);
@@ -637,9 +641,20 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   ['guardian_name', 'guardian_relationship'].forEach(id => $(id).addEventListener('input', e => { e.target.dataset.touched = 1; }));
   $('patient_first_names').addEventListener('input', () => { if (!$('patient_initials').dataset.touched) $('patient_initials').value = initialsOf(val('patient_first_names')); });
   $('patient_initials').addEventListener('input', () => { $('patient_initials').dataset.touched = 1; });
+  document.querySelectorAll('input[name=share]').forEach(r => r.addEventListener('change', () => { if (r.value === 'yes') setTimeout(() => $('share_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
+  $('pf').addEventListener('submit', e => e.preventDefault());
+  AINNorm.attach($('pf'));
   $('allow_all').addEventListener('change', e => document.querySelectorAll('.perm').forEach(c => { c.checked = e.target.checked; }));
   document.querySelectorAll('.perm').forEach(c => c.addEventListener('change', () => { $('allow_all').checked = [...document.querySelectorAll('.perm')].every(x => x.checked); }));
   $('add_recip').addEventListener('click', () => { const next = [2, 3, 4, 5].find(n => $('recip_' + n).hidden); if (next) { $('recip_' + next).hidden = false; $('recipient_' + next + '_name').focus(); } if (!next || next === 5) $('add_recip').hidden = true; });
+  // part N of the agreement must be opened before its box can be ticked (a tap on the box opens it instead)
+  document.querySelectorAll('details.clause').forEach(d => d.addEventListener('toggle', () => { if (d.open) d.dataset.read = 1; }));
+  document.querySelectorAll('input[id^=agree_]').forEach(c => c.addEventListener('click', e => {
+    const d = c.closest('.f').querySelector('details.clause');
+    if (d.dataset.read) return;
+    e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    status('Please read part ' + c.dataset.part + ' first, then tick the box.');
+  }));
   // an answer clears its own red mark straight away
   const unmark = e => { const f = e.target.closest && e.target.closest('.f'); if (f) f.classList.remove('bad'); };
   $('pf').addEventListener('input', e => { dirty = true; unmark(e); sync(); }); $('pf').addEventListener('change', e => { unmark(e); sync(); }); sync();
@@ -648,6 +663,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
   // ---- checks ----
   // checks one step (root) or the whole form; a rule runs only when its field is in root
+  let firstBad = null;
   function check(root = $('pf')) {
     let first = null; const mark = (el, bad) => { const f = el.closest('.f'); if (f) f.classList.toggle('bad', bad); if (bad && !first) first = el; };
     const has = el => root.contains(el);
@@ -660,15 +676,19 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     });
     root.querySelectorAll('[data-phone]').forEach(el => { if (!el.closest('[hidden]') && el.value.trim() && phone(el.value).length !== 10) mark(el, true); });
     root.querySelectorAll('[data-digits]').forEach(el => { if (!el.closest('[hidden]') && el.value.trim() && digits(el.value).length !== +el.dataset.digits) mark(el, true); });
-    if (has($('patient_passport')) && !val('patient_id_number') && !val('patient_passport')) mark($('patient_passport'), true);
+    if (has($('patient_passport')) && !val('patient_id_number') && !val('patient_passport')) { AINNorm.ensureErr($('patient_passport'), 'Enter an SA ID number or a passport number.'); mark($('patient_passport'), true); }
+    ['patient_id_number', 'member_id_number'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.idOk(val(id))) mark($(id), true); });
+    ['patient_dob', 'member_dob'].forEach(id => { if (has($(id)) && !$(id).closest('[hidden]') && !AINNorm.dobOk(val(id))) mark($(id), true); });
+    root.querySelectorAll('input[type=email]').forEach(el => { if (!el.closest('[hidden]') && !AINNorm.emailOk(el.value)) { AINNorm.ensureErr(el, 'That email address does not look right.'); mark(el, true); } });
     if (has($('allow_all')) && radio('share') === 'yes') {
-      if (!document.querySelector('.perm:checked')) mark($('allow_all'), true);
+      if (!document.querySelector('.perm:checked')) { mark($('allow_all'), true); first = document.querySelector('.perm'); }
       if (radio('valid') === 'date' && !val('valid_until')) mark($('valid_until'), true);
     }
     const minor = (age() ?? 99) < 18;
     if (has($('sig_signer')) && minor && radio('signer') === 'patient') { $('signer_err').textContent = 'The patient is under 18: a parent or guardian signs.'; mark(document.querySelector('input[name=signer]'), true); }
     else $('signer_err').textContent = 'Choose who is signing.';
     if (has($('sig_signer')) && !sigSigner.has()) mark($('sig_signer'), true);
+    firstBad = first;
     if (first) { first.scrollIntoView({ block: 'center' }); if (first.focus && first.type !== 'radio') first.focus({ preventScroll: true }); }
     return !first;
   }
@@ -690,7 +710,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     window.scrollTo(0, 0);
   }
   $('next').addEventListener('click', () => {
-    if (!check(STEPS[cur])) { status('Please fill in or fix the parts marked in red.', true); return; }
+    if (!check(STEPS[cur])) { const sec = firstBad && firstBad.closest('[data-fail]'); status(sec ? sec.dataset.fail : 'Please fill in or fix the parts marked in red.', true); return; }
     go(cur + 1);
   });
   $('back').addEventListener('click', () => history.back());
@@ -719,12 +739,12 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     const other = radio('payer') === 'other';
     const jc = {
       patient_title: val('patient_title'), patient_initials: val('patient_initials'), patient_first_names: val('patient_first_names'),
-      patient_surname: val('patient_surname').toUpperCase(), patient_dob_dd: dob[0], patient_dob_mm: dob[1], patient_dob_yyyy: dob[2],
+      patient_surname: val('patient_surname'), patient_dob_dd: dob[0], patient_dob_mm: dob[1], patient_dob_yyyy: dob[2],
       patient_id_number: digits(val('patient_id_number')), patient_passport: val('patient_passport'),
       patient_cell: phone(val('patient_cell')), patient_alt_phone: phone(val('patient_alt_phone')), patient_email: val('patient_email'),
       patient_language: val('patient_language'), patient_address: val('patient_address'), patient_postal_code: digits(val('patient_postal_code')),
       nok_name: val('nok_name'), nok_relationship: val('nok_relationship'), nok_cell: phone(val('nok_cell')),
-      p2_patient_surname: val('patient_surname').toUpperCase(), p2_patient_first_names: val('patient_first_names'),
+      p2_patient_surname: val('patient_surname'), p2_patient_first_names: val('patient_first_names'),
       referrer_name: val('referrer_name'), referrer_phone: val('referrer_phone'), referrer_email: val('referrer_email'), report_copy_to: val('report_copy_to'),
       safety_weight: val('safety_weight'), safety_height: val('safety_height'),
       safety_allergies_detail: val('safety_allergies_detail'), safety_previous_scans_detail: val('safety_previous_scans_detail'), safety_other: val('safety_other'),
@@ -732,13 +752,15 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     if (radio('patient_sex')) jc['patient_sex__' + radio('patient_sex')] = true;
     ['safety_pregnant', 'safety_breastfeeding', 'safety_diabetic', 'safety_claustrophobic', 'safety_allergies', 'safety_previous_scans']
       .forEach(k => { if (radio(k)) jc[k + '__' + radio(k)] = true; });
+    if ($('q_safety_pregnant').hidden) { delete jc.safety_pregnant__yes; delete jc.safety_pregnant__no; delete jc.safety_pregnant__not_sure; jc.safety_pregnant__not_applicable = true; }
+    if ($('q_safety_breastfeeding').hidden) { delete jc.safety_breastfeeding__yes; jc.safety_breastfeeding__no = true; }
     if (radio('has_aid') === 'no') jc.aid_none = true;
     else Object.assign(jc, { aid_scheme: val('aid_scheme'), aid_plan: val('aid_plan'), aid_member_no: val('aid_member_no'),
       aid_dependant_code: digits(val('aid_dependant_code')) ? pad2(digits(val('aid_dependant_code'))) : '',
       ['aid_relationship__' + (radio('aid_relationship') || 'x')]: !!radio('aid_relationship') });
     if (!other) jc.member_same = true;
     else { const md = splitDate(val('member_dob'));
-      Object.assign(jc, { member_title: val('member_title'), member_first_names: val('member_first_names'), member_surname: val('member_surname').toUpperCase(),
+      Object.assign(jc, { member_title: val('member_title'), member_first_names: val('member_first_names'), member_surname: val('member_surname'),
         member_dob_dd: md[0], member_dob_mm: md[1], member_dob_yyyy: md[2], member_id_number: digits(val('member_id_number')), member_passport: val('member_passport'),
         member_cell: phone(val('member_cell')), member_work_phone: phone(val('member_work_phone')), member_email: val('member_email'),
         member_employer: val('member_employer'), member_address: val('member_address'), member_postal_code: digits(val('member_postal_code')) }); }
@@ -790,7 +812,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       const ag = await AINFill.fill(await blank('AG'), V.ag, agSigs, FORMS.AG.signatures); docs.push(ag.doc);
       if (V.cd) { const cd = await AINFill.fill(await blank('CD'), V.cd, { [who]: signer }, FORMS.CD.signatures); docs.push(cd.doc); }
       const missing = [jc, ag].flatMap(x => x.missing); if (missing.length) console.warn('fields not on the form:', missing);
-      const surname = val('patient_surname').toUpperCase(), first = val('patient_first_names');
+      const surname = val('patient_surname'), first = val('patient_first_names');
       const bytes = await AINFill.merge(docs, { title: `Patient forms: ${surname}, ${first}`, author: P.name, subject: 'Patient registration and agreement' });
       const safe = `${surname} ${first}`.replace(/[^\w .-]+/g, '').trim();
       AINSend.open({ bytes, P, filename: `Patient forms - ${safe}.pdf`,
@@ -811,7 +833,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 
   const demo = $('demo');
   if (demo) demo.addEventListener('click', () => {
-    const d = { patient_first_names: 'Test Patient', patient_surname: 'Example', patient_dob: '1968-04-12', patient_id_number: '6804125000080',
+    const d = { patient_first_names: 'Test Patient', patient_surname: 'Example', patient_dob: '1980-01-01', patient_id_number: '8001015009087',
       patient_cell: '082 000 0000', patient_email: 'test@example.com', patient_language: 'English', patient_address: '1 Example Street\nMulbarton',
       patient_postal_code: '2091', nok_name: 'Example Person', nok_relationship: 'Spouse', nok_cell: '083 000 0000',
       aid_scheme: 'Example Health', aid_plan: 'Classic', aid_member_no: '123456789', aid_dependant_code: '0',
@@ -820,7 +842,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     Object.entries(d).forEach(([k, v]) => { $(k).value = v; });
     document.querySelectorAll('.bad').forEach(e => e.classList.remove('bad'));
     $('patient_initials').value = 'TP'; $('patient_title').value = 'Mr';
-    ['patient_sex=male', 'has_aid=yes', 'aid_relationship=self', 'payer=patient', 'safety_pregnant=not_applicable', 'safety_breastfeeding=no',
+    ['patient_sex=male', 'has_aid=yes', 'aid_relationship=self', 'payer=patient',
      'safety_diabetic=no', 'safety_claustrophobic=no', 'safety_allergies=no', 'safety_previous_scans=no', 'signer=patient']
       .forEach(s => { const [n, v] = s.split('='); document.querySelector(`input[name=${n}][value=${v}]`).checked = true; });
     ['agree_consent', 'agree_privacy', 'agree_payment'].forEach(id => { $(id).checked = true; });

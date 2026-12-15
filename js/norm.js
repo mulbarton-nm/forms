@@ -11,6 +11,7 @@
  *   lower    -> lowercase (email)              initials -> CAPITALS with no spaces or dots
  * - Checks (used by each page's check()): emailOk, phoneOk (10 digits, or +27 form), idOk (13 digits and the SA ID
  *   check digit, the Luhn sum), dobOk (a real date, not in the future, not before 1900), digitsOk.
+ * - idInfo(id): date of birth (YYYY-MM-DD) and sex read from a valid SA ID number, or null (patient page fills them in if empty).
  * - ensureErr(el, text): puts a red message under a field if it has none yet (used for checks added after the first build).
  * Runs in the browser (window.AINNorm) and in Node for tests (module.exports).
  * Built 3 Dec 2026 for Dr Ismail's practice (Tools/build_web.py copies this file into the site).
@@ -85,6 +86,16 @@
     if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return false;
     return d <= (now || new Date()) && +m[1] >= 1900;
   }
+  // idInfo (15 Dec 2026): what a valid SA ID number says. Digits 1-6 = YYMMDD, 7-10 = 0000-4999 female / 5000-9999 male.
+  // The century is guessed: a two-digit year later than this year is 19xx. Returns null for an invalid number.
+  function idInfo(s, now) {
+    const d = String(s || '').replace(/\s+/g, '');
+    if (!/^\d{13}$/.test(d) || !idOk(d)) return null;
+    const t = now || new Date(), yy = +d.slice(0, 2), cy = t.getFullYear() % 100;
+    const iso = `${(yy > cy ? 1900 : 2000) + yy}-${d.slice(2, 4)}-${d.slice(4, 6)}`;
+    if (!dobOk(iso, t)) return null;
+    return { dob: iso, sex: +d.slice(6, 10) >= 5000 ? 'male' : 'female' };
+  }
   function ensureErr(el, text) {
     const f = el.closest('.f'); if (!f) return;
     let e = [...f.children].find(c => c.classList && c.classList.contains('err'));
@@ -92,5 +103,5 @@
     e.textContent = text;
   }
 
-  return { fix, apply, attach, live, squash, digits, emailOk, phoneNorm, phoneOk, digitsOk, luhn, idOk, dobOk, ensureErr };
+  return { fix, apply, attach, live, squash, digits, emailOk, phoneNorm, phoneOk, digitsOk, luhn, idOk, idInfo, dobOk, ensureErr };
 });

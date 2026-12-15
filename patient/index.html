@@ -10,10 +10,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px)}</style>
-</head>
-<body>
 <title>Patient Forms · Dr Ayesha Ismail Nuclear Physician Inc.</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Shared look of the online pages (scan request, patient forms, landing). Included inside <style> by each page;
    rendered through Jinja (font data URIs). Dark mode follows the phone. */
@@ -207,7 +204,67 @@ details.paperlist ul { padding-left: 20px; margin: 8px 0; }
 details.paperlist a { color: var(--brand-ink); }
 .sec-h:has(.num) .note { margin-left: 36px; }
 select { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; min-height: 46px; }
-select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }</style>
+select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }
+/* ---------- patient information pages (/prep/..., 15 Dec 2026). Same classes as the PDF partials (Source/_info_*.html). ---------- */
+.info { max-width: 68ch; }
+.info h1 { margin-bottom: 2px; }
+.kicker { margin: 0 0 14px; color: var(--muted); }
+.info-lead { font-size: 1.02rem; line-height: 1.55; }
+.keybox { background: var(--surface); border: 2px solid var(--brand); border-radius: 12px; padding: 14px 16px 6px; margin: 18px 0; }
+.keybox h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--brand-ink); }
+.keybox ol { list-style: none; counter-reset: k; margin: 0; padding: 0; }
+.keybox li { counter-increment: k; position: relative; padding: 0 0 12px 38px; line-height: 1.45; }
+.keybox li::before { content: counter(k); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--brand);
+  color: var(--on-brand); font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; }
+.keybox li b { color: var(--brand-ink); }
+.keybox li span { display: block; color: var(--muted); font-size: .92rem; }
+.info-sec { margin: 22px 0; }
+.info-sec h2 { font-size: 1.12rem; color: var(--brand-ink); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.info-sec p { line-height: 1.55; margin: 0 0 8px; }
+.info-sec ul, .info-sec ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.info-sec li { position: relative; padding-left: 22px; line-height: 1.5; }
+.info-sec ul li::before { content: ""; position: absolute; left: 6px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.info-sec ul.no li::before { content: "✕"; width: auto; height: auto; background: none; top: 0; left: 2px; color: var(--error); font-weight: 700; }
+.info-sec ul.yes li::before { content: "✓"; width: auto; height: auto; background: none; top: 0; left: 2px; color: var(--ok); font-weight: 700; }
+.info-sec ol.steps { counter-reset: s; }
+.info-sec ol.steps li { counter-increment: s; padding-left: 32px; }
+.info-sec ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brand-tint); color: var(--brand-ink); font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.info-sec ol.steps + p { margin-top: 10px; }
+.cols2 { display: grid; gap: 12px; }
+@media (min-width: 640px) { .cols2 { grid-template-columns: 1.6fr 1fr; } }
+.cols2 ul.yes { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); border-radius: var(--r); padding: 12px; align-self: start; }
+.info-sec.warn { background: color-mix(in srgb, var(--error) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--error) 30%, transparent); border-radius: 12px; padding: 12px 14px; }
+.info-sec.warn h2 { color: var(--error); border-bottom-color: color-mix(in srgb, var(--error) 30%, transparent); }
+.info-sec.warn ul li::before { background: var(--error); }
+@media (min-width: 640px) { .info-sec ul.two { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
+.info .note { color: var(--muted); font-size: .92rem; }
+.cancel { background: var(--brand-tint); border-left: 3px solid var(--brand); border-radius: 0 var(--r) var(--r) 0; padding: 10px 12px; }
+.prec { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.p-row { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); line-height: 1.5; }
+.p-row:first-child { border-top: 0; background: color-mix(in srgb, var(--error) 7%, var(--surface)); }
+.p-row > div { flex: 1; }
+.days.web { flex: none; max-width: 7.5em; text-align: right; font-size: .78rem; font-weight: 600; color: var(--brand-ink); }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+.calc h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--brand-ink); }
+.calc > p { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+.calc-in { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc-in label { display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
+.calc-in input { width: 100%; }
+.calc-out { margin-top: 12px; padding: 10px 12px; background: var(--brand-tint); border-radius: var(--r); }
+.calc-out p { margin: 4px 0; }
+.calc-out b { color: var(--brand-ink); }
+.info-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 10px; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: var(--r);
+  font-weight: 600; text-decoration: none; border-radius: 999px; border: 1.5px solid var(--brand); }
+a.btn.primary { flex: 0 1 auto; }
+.info-back { color: var(--muted); font-size: .92rem; }
+.info-back a { color: var(--brand-ink); }
+.door-small { display: block; margin-top: 14px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.door-small b { color: var(--brand-ink); }
+@media print { .info-actions, .info-back, .calc { display: none; } }</style>
+</head>
+<body>
 
 <div class="wrap">
 <header class="lh">
@@ -337,7 +394,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     </section>
 
     </div>
-    <div class="step" data-title="Your health" hidden>
+    <div class="step" data-title="Health and referring doctor" hidden>
     <!-- 5 health and safety -->
     <section class="sec" aria-labelledby="s5">
       <div class="sec-h"><h2 id="s5">Your health and safety</h2><span class="note">The radiographer will go through this with you</span></div>
@@ -379,7 +436,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         <details class="clause"><summary><span class="num" style="width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none">1</span><span>Your scan or therapy<span style="display:block;font-weight:400;color:var(--muted);font-size:.8rem">Informed consent</span></span></summary>
           <ol>
 <li data-n="1.1">Nuclear medicine uses a small amount of radioactive material (a radiopharmaceutical), given by injection, by mouth or by breathing it in, to show how parts of the body are working or to treat a condition.</li>
-      <li data-n="1.2">I understand that I have the right to have the benefits, risks and alternatives of the nuclear medicine scan or therapy explained to me, and to ask questions, before I agree.</li>
+      <li data-n="1.2">I have the right to have the benefits, risks and alternatives of the scan or therapy explained, and to ask questions, before I agree. The doctor or radiographer will do this before anything is given.</li>
       <li data-n="1.3">I consent to the <b>injection, ingestion or inhalation of radioactive material</b> needed for the nuclear medicine scan or therapy.</li>
       <li data-n="1.4">I understand that I may refuse or withdraw my consent at any time before the radioactive material is given, and that the practice will explain what this means for my care.</li>
       <li data-n="1.5">I will follow the aftercare and radiation safety instructions I am given, for example drinking extra fluids and limiting close contact with babies and pregnant women for the time advised.</li>
@@ -391,10 +448,10 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       <div class="f" style="margin-top:4px">
         <details class="clause"><summary><span class="num" style="width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:none">2</span><span>Your privacy and medical records<span style="display:block;font-weight:400;color:var(--muted);font-size:.8rem">POPIA</span></span></summary>
           <ol>
-<li data-n="2.1">I authorise the practice to share the patient’s relevant personal details and medical information with the <b>referring doctor(s), the medical aid scheme and the practice’s billing company</b>, for billing and to give the referring doctor feedback that guides further treatment.</li>
+<li data-n="2.1">I authorise the practice to share the patient’s relevant personal details and medical information with the <b>referring doctor(s)</b> and any doctor I ask to receive a copy of the report, the hospital team caring for the patient (if an inpatient), the <b>medical aid scheme</b> and the <b>practice’s billing company</b>, for billing and to guide further treatment. These details are needed to do the scan safely and to claim from the medical aid.</li>
       <li data-n="2.2">If a family member or friend sits in during the procedure, I accept that the patient’s medical information will no longer be confidential between only the patient and the healthcare professional.</li>
-      <li data-n="2.3">I understand that the medical records for the scan or therapy will be kept on file (electronic and/or paper) for as long as the law and the HPCSA require, which is at least 6 years.</li>
-      <li data-n="2.4">I understand that the practice has put reasonable security measures in place to prevent unauthorised access to or disclosure of this information, in line with POPIA.</li>
+      <li data-n="2.3">I understand that the medical records for the scan or therapy will be kept on file (electronic and/or paper) for as long as the law and the HPCSA require (at least 6 years).</li>
+      <li data-n="2.4">I understand that the practice has put reasonable security measures in place to prevent unauthorised access to or disclosure of this information, in line with POPIA; its IT and imaging-archive providers may use it only on its instructions.</li>
       <li data-n="2.5">I understand that the patient’s medical information may be disclosed without further consent if a court orders it or a law requires it.</li>
       <li data-n="2.6">I may ask to see or correct the patient’s information, or object to how it is used, by contacting the practice’s Information Officer, Dr Ayesha Ismail (nuclearmedicine@mulbarton.co.za). I may also lodge a complaint with the Information Regulator (inforegulator.org.za).</li>
       <li data-n="2.7">Sharing information with anyone else, such as family, an employer or an insurer, needs the separate <b>Consent to Share Medical Information</b> form (AIN-CD).</li>
@@ -455,7 +512,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <div class="grid">
             <div class="f s3"><label class="l" for="recipient_1_name">Name and surname <span class="req">*</span></label><input type="text" id="recipient_1_name" data-norm="name" required><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_1_role">Role or relationship</label><input type="text" id="recipient_1_role" placeholder="e.g. spouse, employer, insurer"></div>
-            <div class="f s3"><label class="l" for="recipient_1_cell">Cellphone</label><input type="tel" id="recipient_1_cell" inputmode="tel"></div>
+            <div class="f s3"><label class="l" for="recipient_1_cell">Cellphone</label><input type="tel" id="recipient_1_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
             <div class="f s3"><label class="l" for="recipient_1_email">Email</label><input type="email" id="recipient_1_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
@@ -464,7 +521,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <div class="grid">
             <div class="f s3"><label class="l" for="recipient_2_name">Name and surname</label><input type="text" id="recipient_2_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_2_role">Role or relationship</label><input type="text" id="recipient_2_role" placeholder="e.g. spouse, employer, insurer"></div>
-            <div class="f s3"><label class="l" for="recipient_2_cell">Cellphone</label><input type="tel" id="recipient_2_cell" inputmode="tel"></div>
+            <div class="f s3"><label class="l" for="recipient_2_cell">Cellphone</label><input type="tel" id="recipient_2_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
             <div class="f s3"><label class="l" for="recipient_2_email">Email</label><input type="email" id="recipient_2_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
@@ -473,7 +530,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <div class="grid">
             <div class="f s3"><label class="l" for="recipient_3_name">Name and surname</label><input type="text" id="recipient_3_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_3_role">Role or relationship</label><input type="text" id="recipient_3_role" placeholder="e.g. spouse, employer, insurer"></div>
-            <div class="f s3"><label class="l" for="recipient_3_cell">Cellphone</label><input type="tel" id="recipient_3_cell" inputmode="tel"></div>
+            <div class="f s3"><label class="l" for="recipient_3_cell">Cellphone</label><input type="tel" id="recipient_3_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
             <div class="f s3"><label class="l" for="recipient_3_email">Email</label><input type="email" id="recipient_3_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
@@ -482,7 +539,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <div class="grid">
             <div class="f s3"><label class="l" for="recipient_4_name">Name and surname</label><input type="text" id="recipient_4_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_4_role">Role or relationship</label><input type="text" id="recipient_4_role" placeholder="e.g. spouse, employer, insurer"></div>
-            <div class="f s3"><label class="l" for="recipient_4_cell">Cellphone</label><input type="tel" id="recipient_4_cell" inputmode="tel"></div>
+            <div class="f s3"><label class="l" for="recipient_4_cell">Cellphone</label><input type="tel" id="recipient_4_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
             <div class="f s3"><label class="l" for="recipient_4_email">Email</label><input type="email" id="recipient_4_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
@@ -491,7 +548,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
           <div class="grid">
             <div class="f s3"><label class="l" for="recipient_5_name">Name and surname</label><input type="text" id="recipient_5_name" data-norm="name"><span class="err">Add the name of at least one person.</span></div>
             <div class="f s3"><label class="l" for="recipient_5_role">Role or relationship</label><input type="text" id="recipient_5_role" placeholder="e.g. spouse, employer, insurer"></div>
-            <div class="f s3"><label class="l" for="recipient_5_cell">Cellphone</label><input type="tel" id="recipient_5_cell" inputmode="tel"></div>
+            <div class="f s3"><label class="l" for="recipient_5_cell">Cellphone</label><input type="tel" id="recipient_5_cell" inputmode="tel" data-phone><span class="err">Enter a 10-digit cellphone number.</span></div>
             <div class="f s3"><label class="l" for="recipient_5_email">Email</label><input type="email" id="recipient_5_email" data-norm="lower" inputmode="email"></div>
           </div>
         </div>
@@ -549,7 +606,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
     Cell / WhatsApp <a href="tel:0822055365">082 205 5365</a><br>
     <a href="mailto:nuclearmedicine@mulbarton.co.za">nuclearmedicine@mulbarton.co.za</a></div>
   <div class="pfoot-small">This page does not store or upload anything you type.<br>A form goes only to where you send it.</div>
-  <div class="pfoot-ver">Forms version 1.3 (Dec 2026) · updated 03 Dec 16:28</div>
+  <div class="pfoot-ver">Forms version 1.4 (Dec 2026) · updated 15 Dec 23:55</div>
 </footer></div>
 
 <div class="bar">
@@ -567,8 +624,8 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
 <script src="../js/send.js"></script>
 <script>
 (() => {
-  const P = {"name": "Dr Ayesha Ismail Nuclear Physician Inc.", "whatsapp_practice": "082 205 5365", "email": "nuclearmedicine@mulbarton.co.za", "tel": "011 432 5965", "form_prefix": "AIN", "version": "1.3"};
-  const FORMS = {"JC": {"file": "AIN-JC.pdf", "signatures": []}, "AG": {"file": "AIN-AG.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [137.8, 155.8, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [137.8, 182.0, 59.2, 11.0]}, {"name": "account_holder", "page": 2, "rect_mm": [137.8, 204.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [137.8, 227.3, 59.2, 11.0]}]}, "CD": {"file": "AIN-CD.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [91.0, 176.0, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [91.0, 198.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [91.0, 221.4, 59.2, 11.0]}]}, "RQ": {"file": "AIN-RQ.pdf", "signatures": [{"name": "referrer", "page": 1, "rect_mm": [91.0, 267.1, 59.2, 9.0]}]}};   // {code: {file, signatures}} from Output/v<ver>/fields.json
+  const P = {"name": "Dr Ayesha Ismail Nuclear Physician Inc.", "whatsapp_practice": "082 205 5365", "email": "nuclearmedicine@mulbarton.co.za", "tel": "011 432 5965", "form_prefix": "AIN", "version": "1.4"};
+  const FORMS = {"JC": {"file": "AIN-JC.pdf", "signatures": []}, "AG": {"file": "AIN-AG.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [137.8, 155.3, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [137.8, 181.5, 59.2, 11.0]}, {"name": "account_holder", "page": 2, "rect_mm": [137.8, 204.2, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [137.8, 226.8, 59.2, 11.0]}]}, "CD": {"file": "AIN-CD.pdf", "signatures": [{"name": "patient", "page": 2, "rect_mm": [91.0, 176.0, 59.2, 11.0]}, {"name": "guardian", "page": 2, "rect_mm": [91.0, 198.7, 59.2, 11.0]}, {"name": "witness", "page": 2, "rect_mm": [91.0, 221.4, 59.2, 11.0]}]}, "RQ": {"file": "AIN-RQ.pdf", "signatures": [{"name": "referrer", "page": 1, "rect_mm": [91.0, 267.1, 59.2, 9.0]}]}};   // {code: {file, signatures}} from Output/v<ver>/fields.json
   const PDF_BASE = '../forms/';
   const $ = id => document.getElementById(id);
   const val = id => { const el = $(id); if (!el) return ''; const v = (el.value || '').trim(); return el.dataset.norm ? AINNorm.fix(el.dataset.norm, v) : v; };
@@ -650,6 +707,11 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
   ['guardian_name', 'guardian_relationship'].forEach(id => $(id).addEventListener('input', e => { e.target.dataset.touched = 1; }));
   $('patient_first_names').addEventListener('input', () => { if (!$('patient_initials').dataset.touched) $('patient_initials').value = initialsOf(val('patient_first_names')); });
   $('patient_initials').addEventListener('input', () => { $('patient_initials').dataset.touched = 1; });
+  // a valid SA ID fills in an empty date of birth and sex (15 Dec 2026); the person can still change them
+  $('patient_id_number').addEventListener('change', () => { const i = AINNorm.idInfo(val('patient_id_number')); if (!i) return;
+    if (!val('patient_dob')) { $('patient_dob').value = i.dob; $('patient_dob').dispatchEvent(new Event('change')); }
+    if (!radio('patient_sex')) { const r = document.querySelector(`input[name=patient_sex][value=${i.sex}]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } });
+  $('member_id_number')?.addEventListener('change', () => { const i = AINNorm.idInfo(val('member_id_number')); if (i && !val('member_dob')) $('member_dob').value = i.dob; });
   window.addEventListener('pageshow', () => sync());
   document.querySelectorAll('input[name=disclose]').forEach(r => ['click', 'input'].forEach(ev => r.addEventListener(ev, () => sync())));
   document.querySelectorAll('input[name=disclose]').forEach(r => r.addEventListener('change', () => { sync(); if (r.value === 'yes') setTimeout(() => $('who_box').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }));
@@ -779,7 +841,7 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
         member_employer: val('member_employer'), member_address: val('member_address'), member_postal_code: digits(val('member_postal_code')) }); }
 
     const signerName = guardian ? val('guardian_name') : fullName;
-    const ini = guardian ? initialsOf(val('guardian_name')) : (val('patient_initials') + initialsOf(val('patient_surname')));
+    const ini = guardian ? initialsOf(val('guardian_name')) : ((val('patient_initials') || initialsOf(val('patient_first_names'))) + initialsOf(val('patient_surname')));
     const ag = { patient_name: fullName, patient_dob_dd: dob[0], patient_dob_mm: dob[1], patient_dob_yyyy: dob[2],
       initials_consent: ini, initials_privacy: ini, initials_payment: ini, signed_at: val('signed_at'),
       signed_date_dd: todayParts[0], signed_date_mm: todayParts[1], signed_date_yyyy: todayParts[2] };
@@ -793,11 +855,12 @@ select:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transpare
       cd = { patient_name: fullName, patient_dob_dd: dob[0], patient_dob_mm: dob[1], patient_dob_yyyy: dob[2],
         p2_patient_name: fullName, p2_patient_dob_dd: dob[0], p2_patient_dob_mm: dob[1], p2_patient_dob_yyyy: dob[2],
         [guardian ? 'consent_given_by__parent_or_legal_guardian' : 'consent_given_by__the_patient']: true };
-      if (guardian) Object.assign(cd, { consent_given_by_name: val('guardian_name'), guardian_name: val('guardian_name'), guardian_relationship: val('guardian_relationship') });
+      if (guardian) Object.assign(cd, { consent_given_by_name: val('guardian_name'), guardian_name: val('guardian_name'), guardian_relationship: val('guardian_relationship'),
+        guardian_date_dd: todayParts[0], guardian_date_mm: todayParts[1], guardian_date_yyyy: todayParts[2] });  // guardian_date: new in v1.4
       else Object.assign(cd, { patient_sign_name: fullName, patient_sign_date_dd: todayParts[0], patient_sign_date_mm: todayParts[1], patient_sign_date_yyyy: todayParts[2] });
       document.querySelectorAll('.perm:checked').forEach(c => { cd[c.id] = true; });
       if ($('allow_all').checked) cd.allow_all = true;
-      for (let r = 1; r <= 5; r++) ['name', 'role', 'cell', 'email'].forEach(k => { const v = val(`recipient_${r}_${k}`); if (v) cd[`recipient_${r}_${k}`] = v; });
+      for (let r = 1; r <= 5; r++) ['name', 'role', 'cell', 'email'].forEach(k => { const v = k === 'cell' ? phone(val(`recipient_${r}_${k}`)) : val(`recipient_${r}_${k}`); if (v) cd[`recipient_${r}_${k}`] = v; });
       if (radio('valid') === 'date') { const vd = splitDate(val('valid_until')); Object.assign(cd, { valid_until_date: true, valid_until_dd: vd[0], valid_until_mm: vd[1], valid_until_yyyy: vd[2] }); }
       else cd.valid_until_withdrawn = true;
     }
